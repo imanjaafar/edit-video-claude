@@ -1,0 +1,1533 @@
+{
+ "text": " Orang yang buat kerja pakai iPad ke, pakai tablet ke. Kan macam Imel kan. Orang ni, tengok ni. Imel punya stand iPad atas tablet ni. Ya Allah, function wey. Boleh pusing-pusing. Lepas tu material dia, bukan material biasa-biasa. Material besi tebal tau. Haa. So, bila kita letak iPad ke tablet dia takkan jatuh. Lepas tu kat bawah ni kan, dia ada anti-slip. Memang takkan jatuh lah sebab dia kukuk. Letak je macam ni. Haa, nampak tak? Boleh pusing-pusing lagi tu 360 derajah. Haa, senang nak buat kerja. Lepas tu dia punya ni kan, dia punya kakin kan. Kita boleh adjust tau nak tengok iPad macam mana. Fashion lah. Memang suka sangat-sangat ni. Fashion ni kalau tengok movie ke nak buat kerja ke memang okay sangat-sangat. Pakai je stand macam ni. Haa. Fashion kan. Fashion kan. Siapa nak ni boleh grab kat link bawah. Harga murah sangat.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0.0,
+   "end": 2.22,
+   "text": " Orang yang buat kerja pakai iPad ke, pakai tablet ke.",
+   "tokens": [
+    50365,
+    1610,
+    656,
+    5581,
+    22186,
+    19377,
+    2938,
+    49062,
+    12945,
+    803,
+    11,
+    49062,
+    14136,
+    803,
+    13,
+    50483
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Orang",
+     "start": 0.0,
+     "end": 0.02,
+     "probability": 0.5938313007354736
+    },
+    {
+     "word": " yang",
+     "start": 0.02,
+     "end": 0.12,
+     "probability": 0.7300730347633362
+    },
+    {
+     "word": " buat",
+     "start": 0.12,
+     "end": 0.22,
+     "probability": 0.9924414157867432
+    },
+    {
+     "word": " kerja",
+     "start": 0.22,
+     "end": 0.52,
+     "probability": 0.9955411553382874
+    },
+    {
+     "word": " pakai",
+     "start": 0.52,
+     "end": 0.66,
+     "probability": 0.9625291228294373
+    },
+    {
+     "word": " iPad",
+     "start": 0.66,
+     "end": 1.16,
+     "probability": 0.8361881971359253
+    },
+    {
+     "word": " ke,",
+     "start": 1.16,
+     "end": 1.38,
+     "probability": 0.9779149293899536
+    },
+    {
+     "word": " pakai",
+     "start": 1.38,
+     "end": 1.52,
+     "probability": 0.9826739430427551
+    },
+    {
+     "word": " tablet",
+     "start": 1.52,
+     "end": 1.96,
+     "probability": 0.9989270567893982
+    },
+    {
+     "word": " ke.",
+     "start": 1.96,
+     "end": 2.22,
+     "probability": 0.9976317882537842
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 2.32,
+   "end": 3.22,
+   "text": " Kan macam Imel kan.",
+   "tokens": [
+    50492,
+    11120,
+    44921,
+    4331,
+    338,
+    4608,
+    13,
+    50531
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Kan",
+     "start": 2.32,
+     "end": 2.56,
+     "probability": 0.940240204334259
+    },
+    {
+     "word": " macam",
+     "start": 2.56,
+     "end": 2.78,
+     "probability": 0.5286243557929993
+    },
+    {
+     "word": " Imel",
+     "start": 2.78,
+     "end": 3.02,
+     "probability": 0.5861292630434036
+    },
+    {
+     "word": " kan.",
+     "start": 3.02,
+     "end": 3.22,
+     "probability": 0.9722179770469666
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 3.34,
+   "end": 4.22,
+   "text": " Orang ni, tengok ni.",
+   "tokens": [
+    50538,
+    1610,
+    656,
+    3867,
+    11,
+    10370,
+    453,
+    3867,
+    13,
+    50580
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Orang",
+     "start": 3.34,
+     "end": 3.54,
+     "probability": 0.7070317566394806
+    },
+    {
+     "word": " ni,",
+     "start": 3.54,
+     "end": 3.72,
+     "probability": 0.9809818267822266
+    },
+    {
+     "word": " tengok",
+     "start": 3.88,
+     "end": 4.08,
+     "probability": 0.9961544275283813
+    },
+    {
+     "word": " ni.",
+     "start": 4.08,
+     "end": 4.22,
+     "probability": 0.9997720122337341
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 4.3,
+   "end": 6.66,
+   "text": " Imel punya stand iPad atas tablet ni.",
+   "tokens": [
+    50587,
+    4331,
+    338,
+    32781,
+    1463,
+    12945,
+    412,
+    296,
+    14136,
+    3867,
+    13,
+    50702
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Imel",
+     "start": 4.3,
+     "end": 4.54,
+     "probability": 0.9987383186817169
+    },
+    {
+     "word": " punya",
+     "start": 4.54,
+     "end": 4.82,
+     "probability": 0.9994383454322815
+    },
+    {
+     "word": " stand",
+     "start": 4.82,
+     "end": 5.22,
+     "probability": 0.9978610873222351
+    },
+    {
+     "word": " iPad",
+     "start": 5.22,
+     "end": 5.8,
+     "probability": 0.9990280866622925
+    },
+    {
+     "word": " atas",
+     "start": 5.8,
+     "end": 6.12,
+     "probability": 0.7353556752204895
+    },
+    {
+     "word": " tablet",
+     "start": 6.12,
+     "end": 6.42,
+     "probability": 0.9995635151863098
+    },
+    {
+     "word": " ni.",
+     "start": 6.42,
+     "end": 6.66,
+     "probability": 0.9993537068367004
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "seek": 0,
+   "start": 6.8,
+   "end": 8.14,
+   "text": " Ya Allah, function wey.",
+   "tokens": [
+    50722,
+    6080,
+    4574,
+    11,
+    2445,
+    321,
+    88,
+    13,
+    50775
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Ya",
+     "start": 6.8,
+     "end": 7.18,
+     "probability": 0.9570683240890503
+    },
+    {
+     "word": " Allah,",
+     "start": 7.18,
+     "end": 7.4,
+     "probability": 0.9966484904289246
+    },
+    {
+     "word": " function",
+     "start": 7.46,
+     "end": 7.8,
+     "probability": 0.4290403425693512
+    },
+    {
+     "word": " wey.",
+     "start": 7.8,
+     "end": 8.14,
+     "probability": 0.4208030253648758
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "seek": 0,
+   "start": 8.18,
+   "end": 9.34,
+   "text": " Boleh pusing-pusing.",
+   "tokens": [
+    50783,
+    3286,
+    14557,
+    280,
+    7981,
+    12,
+    79,
+    7981,
+    13,
+    50839
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Boleh",
+     "start": 8.18,
+     "end": 8.52,
+     "probability": 0.9992859661579132
+    },
+    {
+     "word": " pusing",
+     "start": 8.52,
+     "end": 8.88,
+     "probability": 0.998504638671875
+    },
+    {
+     "word": "-pusing.",
+     "start": 8.88,
+     "end": 9.34,
+     "probability": 0.9986514449119568
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "seek": 0,
+   "start": 9.44,
+   "end": 12.06,
+   "text": " Lepas tu material dia, bukan material biasa-biasa.",
+   "tokens": [
+    50854,
+    441,
+    595,
+    296,
+    2604,
+    2527,
+    6801,
+    11,
+    31794,
+    2527,
+    3228,
+    9994,
+    12,
+    65,
+    4609,
+    64,
+    13,
+    50970
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Lepas",
+     "start": 9.44,
+     "end": 9.84,
+     "probability": 0.9989530245463053
+    },
+    {
+     "word": " tu",
+     "start": 9.84,
+     "end": 10.02,
+     "probability": 0.9990301132202148
+    },
+    {
+     "word": " material",
+     "start": 10.02,
+     "end": 10.3,
+     "probability": 0.7046600580215454
+    },
+    {
+     "word": " dia,",
+     "start": 10.3,
+     "end": 10.64,
+     "probability": 0.99748295545578
+    },
+    {
+     "word": " bukan",
+     "start": 10.72,
+     "end": 11.18,
+     "probability": 0.9984484910964966
+    },
+    {
+     "word": " material",
+     "start": 11.18,
+     "end": 11.46,
+     "probability": 0.9997788071632385
+    },
+    {
+     "word": " biasa",
+     "start": 11.46,
+     "end": 11.74,
+     "probability": 0.9884908497333527
+    },
+    {
+     "word": "-biasa.",
+     "start": 11.74,
+     "end": 12.06,
+     "probability": 0.9991719126701355
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "seek": 0,
+   "start": 12.06,
+   "end": 13.76,
+   "text": " Material besi tebal tau.",
+   "tokens": [
+    50974,
+    29160,
+    4097,
+    72,
+    535,
+    2645,
+    17842,
+    13,
+    51060
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Material",
+     "start": 12.06,
+     "end": 12.18,
+     "probability": 0.9928390383720398
+    },
+    {
+     "word": " besi",
+     "start": 12.18,
+     "end": 12.94,
+     "probability": 0.9897017180919647
+    },
+    {
+     "word": " tebal",
+     "start": 12.94,
+     "end": 13.62,
+     "probability": 0.9365681707859039
+    },
+    {
+     "word": " tau.",
+     "start": 13.62,
+     "end": 13.76,
+     "probability": 0.9951236844062805
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "seek": 0,
+   "start": 13.92,
+   "end": 14.2,
+   "text": " Haa.",
+   "tokens": [
+    51068,
+    4064,
+    64,
+    13,
+    51082
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Haa.",
+     "start": 13.92,
+     "end": 14.2,
+     "probability": 0.4701192378997803
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "seek": 0,
+   "start": 14.42,
+   "end": 17.6,
+   "text": " So, bila kita letak iPad ke tablet dia takkan jatuh.",
+   "tokens": [
+    51101,
+    407,
+    11,
+    272,
+    7371,
+    8965,
+    718,
+    514,
+    12945,
+    803,
+    14136,
+    6801,
+    991,
+    5225,
+    361,
+    267,
+    3232,
+    13,
+    51249
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " So,",
+     "start": 14.42,
+     "end": 14.86,
+     "probability": 0.9987397789955139
+    },
+    {
+     "word": " bila",
+     "start": 14.96,
+     "end": 15.44,
+     "probability": 0.9997435212135315
+    },
+    {
+     "word": " kita",
+     "start": 15.44,
+     "end": 15.6,
+     "probability": 0.999985933303833
+    },
+    {
+     "word": " letak",
+     "start": 15.6,
+     "end": 16.0,
+     "probability": 0.9999285936355591
+    },
+    {
+     "word": " iPad",
+     "start": 16.0,
+     "end": 16.3,
+     "probability": 0.9996241331100464
+    },
+    {
+     "word": " ke",
+     "start": 16.3,
+     "end": 16.48,
+     "probability": 0.999108612537384
+    },
+    {
+     "word": " tablet",
+     "start": 16.48,
+     "end": 16.82,
+     "probability": 0.9809746742248535
+    },
+    {
+     "word": " dia",
+     "start": 16.82,
+     "end": 16.98,
+     "probability": 0.7060918211936951
+    },
+    {
+     "word": " takkan",
+     "start": 16.98,
+     "end": 17.24,
+     "probability": 0.6117614805698395
+    },
+    {
+     "word": " jatuh.",
+     "start": 17.24,
+     "end": 17.6,
+     "probability": 0.9998975396156311
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "seek": 0,
+   "start": 17.66,
+   "end": 19.98,
+   "text": " Lepas tu kat bawah ni kan, dia ada anti-slip.",
+   "tokens": [
+    51253,
+    441,
+    595,
+    296,
+    2604,
+    16536,
+    40463,
+    545,
+    3867,
+    4608,
+    11,
+    6801,
+    11063,
+    6061,
+    12,
+    10418,
+    647,
+    13,
+    51376
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Lepas",
+     "start": 17.66,
+     "end": 17.8,
+     "probability": 0.999292254447937
+    },
+    {
+     "word": " tu",
+     "start": 17.8,
+     "end": 17.94,
+     "probability": 0.999772846698761
+    },
+    {
+     "word": " kat",
+     "start": 17.94,
+     "end": 18.06,
+     "probability": 0.928695559501648
+    },
+    {
+     "word": " bawah",
+     "start": 18.06,
+     "end": 18.32,
+     "probability": 0.9998542964458466
+    },
+    {
+     "word": " ni",
+     "start": 18.32,
+     "end": 18.42,
+     "probability": 0.9999163150787354
+    },
+    {
+     "word": " kan,",
+     "start": 18.42,
+     "end": 18.56,
+     "probability": 0.9999257326126099
+    },
+    {
+     "word": " dia",
+     "start": 18.66,
+     "end": 18.72,
+     "probability": 0.9991533756256104
+    },
+    {
+     "word": " ada",
+     "start": 18.72,
+     "end": 19.02,
+     "probability": 0.9995197057723999
+    },
+    {
+     "word": " anti",
+     "start": 19.02,
+     "end": 19.52,
+     "probability": 0.9791809320449829
+    },
+    {
+     "word": "-slip.",
+     "start": 19.52,
+     "end": 19.98,
+     "probability": 0.9486553271611532
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "seek": 0,
+   "start": 20.02,
+   "end": 22.18,
+   "text": " Memang takkan jatuh lah sebab dia kukuk.",
+   "tokens": [
+    51382,
+    8731,
+    656,
+    991,
+    5225,
+    361,
+    267,
+    3232,
+    26532,
+    369,
+    24301,
+    6801,
+    350,
+    2034,
+    2034,
+    13,
+    51478
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Memang",
+     "start": 20.02,
+     "end": 20.42,
+     "probability": 0.9971970021724701
+    },
+    {
+     "word": " takkan",
+     "start": 20.42,
+     "end": 20.66,
+     "probability": 0.9977013468742371
+    },
+    {
+     "word": " jatuh",
+     "start": 20.66,
+     "end": 21.14,
+     "probability": 0.9998794992764791
+    },
+    {
+     "word": " lah",
+     "start": 21.14,
+     "end": 21.26,
+     "probability": 0.990275502204895
+    },
+    {
+     "word": " sebab",
+     "start": 21.26,
+     "end": 21.6,
+     "probability": 0.8448184728622437
+    },
+    {
+     "word": " dia",
+     "start": 21.6,
+     "end": 21.76,
+     "probability": 0.9999117851257324
+    },
+    {
+     "word": " kukuk.",
+     "start": 21.76,
+     "end": 22.18,
+     "probability": 0.8482836683591207
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "seek": 0,
+   "start": 22.56,
+   "end": 23.4,
+   "text": " Letak je macam ni.",
+   "tokens": [
+    51501,
+    961,
+    514,
+    1506,
+    44921,
+    3867,
+    13,
+    51540
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Letak",
+     "start": 22.56,
+     "end": 23.0,
+     "probability": 0.9995534121990204
+    },
+    {
+     "word": " je",
+     "start": 23.0,
+     "end": 23.08,
+     "probability": 0.9747880697250366
+    },
+    {
+     "word": " macam",
+     "start": 23.08,
+     "end": 23.18,
+     "probability": 0.9988476037979126
+    },
+    {
+     "word": " ni.",
+     "start": 23.18,
+     "end": 23.4,
+     "probability": 0.9993817806243896
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "seek": 0,
+   "start": 23.5,
+   "end": 24.06,
+   "text": " Haa, nampak tak?",
+   "tokens": [
+    51547,
+    4064,
+    64,
+    11,
+    297,
+    1215,
+    514,
+    991,
+    30,
+    51570
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Haa,",
+     "start": 23.5,
+     "end": 23.7,
+     "probability": 0.9936589002609253
+    },
+    {
+     "word": " nampak",
+     "start": 23.72,
+     "end": 23.88,
+     "probability": 0.9509571393330892
+    },
+    {
+     "word": " tak?",
+     "start": 23.88,
+     "end": 24.06,
+     "probability": 0.9997996687889099
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "seek": 0,
+   "start": 24.78,
+   "end": 27.46,
+   "text": " Boleh pusing-pusing lagi tu 360 derajah.",
+   "tokens": [
+    51618,
+    3286,
+    14557,
+    280,
+    7981,
+    12,
+    79,
+    7981,
+    17742,
+    2604,
+    13898,
+    1163,
+    1805,
+    545,
+    13,
+    51742
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Boleh",
+     "start": 24.78,
+     "end": 25.22,
+     "probability": 0.9998910129070282
+    },
+    {
+     "word": " pusing",
+     "start": 25.22,
+     "end": 25.52,
+     "probability": 0.99924236536026
+    },
+    {
+     "word": "-pusing",
+     "start": 25.52,
+     "end": 25.86,
+     "probability": 0.9997294942537943
+    },
+    {
+     "word": " lagi",
+     "start": 25.86,
+     "end": 26.12,
+     "probability": 0.997580885887146
+    },
+    {
+     "word": " tu",
+     "start": 26.12,
+     "end": 26.3,
+     "probability": 0.6349287629127502
+    },
+    {
+     "word": " 360",
+     "start": 26.3,
+     "end": 26.66,
+     "probability": 0.7318784594535828
+    },
+    {
+     "word": " derajah.",
+     "start": 26.66,
+     "end": 27.46,
+     "probability": 0.7572513222694397
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "seek": 0,
+   "start": 27.56,
+   "end": 28.94,
+   "text": " Haa, senang nak buat kerja.",
+   "tokens": [
+    51742,
+    4064,
+    64,
+    11,
+    3151,
+    656,
+    20332,
+    22186,
+    19377,
+    2938,
+    13,
+    51817
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.24676286697387695,
+   "compression_ratio": 1.7587412587412588,
+   "no_speech_prob": 0.008617021143436432,
+   "words": [
+    {
+     "word": " Haa,",
+     "start": 27.56,
+     "end": 27.86,
+     "probability": 0.9888973236083984
+    },
+    {
+     "word": " senang",
+     "start": 28.04,
+     "end": 28.48,
+     "probability": 0.9995745420455933
+    },
+    {
+     "word": " nak",
+     "start": 28.48,
+     "end": 28.54,
+     "probability": 0.9975243210792542
+    },
+    {
+     "word": " buat",
+     "start": 28.54,
+     "end": 28.64,
+     "probability": 0.9970935583114624
+    },
+    {
+     "word": " kerja.",
+     "start": 28.64,
+     "end": 28.94,
+     "probability": 0.9989430010318756
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "seek": 2894,
+   "start": 28.94,
+   "end": 33.6,
+   "text": " Lepas tu dia punya ni kan, dia punya kakin kan. Kita boleh adjust tau nak tengok iPad macam mana.",
+   "tokens": [
+    50365,
+    441,
+    595,
+    296,
+    2604,
+    6801,
+    32781,
+    3867,
+    4608,
+    11,
+    6801,
+    32781,
+    350,
+    12709,
+    4608,
+    13,
+    27329,
+    25835,
+    4369,
+    17842,
+    20332,
+    10370,
+    453,
+    12945,
+    44921,
+    21225,
+    13,
+    50605
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.22099163462814775,
+   "compression_ratio": 1.7216494845360826,
+   "no_speech_prob": 0.025531021878123283,
+   "words": [
+    {
+     "word": " Lepas",
+     "start": 28.94,
+     "end": 29.36,
+     "probability": 0.8058777650197347
+    },
+    {
+     "word": " tu",
+     "start": 29.36,
+     "end": 29.5,
+     "probability": 0.9722113609313965
+    },
+    {
+     "word": " dia",
+     "start": 29.5,
+     "end": 29.72,
+     "probability": 0.5621294379234314
+    },
+    {
+     "word": " punya",
+     "start": 29.72,
+     "end": 29.94,
+     "probability": 0.9942474365234375
+    },
+    {
+     "word": " ni",
+     "start": 29.94,
+     "end": 30.18,
+     "probability": 0.8316769599914551
+    },
+    {
+     "word": " kan,",
+     "start": 30.18,
+     "end": 30.4,
+     "probability": 0.9735016226768494
+    },
+    {
+     "word": " dia",
+     "start": 30.42,
+     "end": 30.52,
+     "probability": 0.972486674785614
+    },
+    {
+     "word": " punya",
+     "start": 30.52,
+     "end": 30.68,
+     "probability": 0.9994779229164124
+    },
+    {
+     "word": " kakin",
+     "start": 30.68,
+     "end": 31.02,
+     "probability": 0.7415391504764557
+    },
+    {
+     "word": " kan.",
+     "start": 31.02,
+     "end": 31.24,
+     "probability": 0.9690526127815247
+    },
+    {
+     "word": " Kita",
+     "start": 31.34,
+     "end": 31.74,
+     "probability": 0.9948363304138184
+    },
+    {
+     "word": " boleh",
+     "start": 31.74,
+     "end": 31.98,
+     "probability": 0.9957836866378784
+    },
+    {
+     "word": " adjust",
+     "start": 31.98,
+     "end": 32.34,
+     "probability": 0.9890424609184265
+    },
+    {
+     "word": " tau",
+     "start": 32.34,
+     "end": 32.64,
+     "probability": 0.975245475769043
+    },
+    {
+     "word": " nak",
+     "start": 32.64,
+     "end": 32.76,
+     "probability": 0.974301815032959
+    },
+    {
+     "word": " tengok",
+     "start": 32.76,
+     "end": 32.94,
+     "probability": 0.9992798864841461
+    },
+    {
+     "word": " iPad",
+     "start": 32.94,
+     "end": 33.14,
+     "probability": 0.7944125533103943
+    },
+    {
+     "word": " macam",
+     "start": 33.14,
+     "end": 33.36,
+     "probability": 0.9987530708312988
+    },
+    {
+     "word": " mana.",
+     "start": 33.36,
+     "end": 33.6,
+     "probability": 0.9977601766586304
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "seek": 2894,
+   "start": 34.74,
+   "end": 36.52,
+   "text": " Fashion lah. Memang suka sangat-sangat ni.",
+   "tokens": [
+    50663,
+    32782,
+    26532,
+    13,
+    8731,
+    656,
+    39076,
+    31917,
+    12,
+    82,
+    656,
+    267,
+    3867,
+    13,
+    50749
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.22099163462814775,
+   "compression_ratio": 1.7216494845360826,
+   "no_speech_prob": 0.025531021878123283,
+   "words": [
+    {
+     "word": " Fashion",
+     "start": 34.74,
+     "end": 35.18,
+     "probability": 0.872639000415802
+    },
+    {
+     "word": " lah.",
+     "start": 35.18,
+     "end": 35.4,
+     "probability": 0.5166835784912109
+    },
+    {
+     "word": " Memang",
+     "start": 35.4,
+     "end": 35.56,
+     "probability": 0.8584320843219757
+    },
+    {
+     "word": " suka",
+     "start": 35.56,
+     "end": 35.7,
+     "probability": 0.9987645149230957
+    },
+    {
+     "word": " sangat",
+     "start": 35.7,
+     "end": 36.12,
+     "probability": 0.9956637024879456
+    },
+    {
+     "word": "-sangat",
+     "start": 36.12,
+     "end": 36.4,
+     "probability": 0.9893973022699356
+    },
+    {
+     "word": " ni.",
+     "start": 36.4,
+     "end": 36.52,
+     "probability": 0.9973686933517456
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "seek": 2894,
+   "start": 36.66,
+   "end": 40.66,
+   "text": " Fashion ni kalau tengok movie ke nak buat kerja ke memang okay sangat-sangat.",
+   "tokens": [
+    50760,
+    32782,
+    3867,
+    20218,
+    10370,
+    453,
+    3169,
+    803,
+    20332,
+    22186,
+    19377,
+    2938,
+    803,
+    39290,
+    1392,
+    31917,
+    12,
+    82,
+    656,
+    267,
+    13,
+    50953
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.22099163462814775,
+   "compression_ratio": 1.7216494845360826,
+   "no_speech_prob": 0.025531021878123283,
+   "words": [
+    {
+     "word": " Fashion",
+     "start": 36.66,
+     "end": 37.04,
+     "probability": 0.9750873446464539
+    },
+    {
+     "word": " ni",
+     "start": 37.04,
+     "end": 37.24,
+     "probability": 0.96085125207901
+    },
+    {
+     "word": " kalau",
+     "start": 37.24,
+     "end": 37.38,
+     "probability": 0.9915894865989685
+    },
+    {
+     "word": " tengok",
+     "start": 37.38,
+     "end": 37.78,
+     "probability": 0.9197976291179657
+    },
+    {
+     "word": " movie",
+     "start": 37.78,
+     "end": 38.1,
+     "probability": 0.9578624963760376
+    },
+    {
+     "word": " ke",
+     "start": 38.1,
+     "end": 38.36,
+     "probability": 0.9972882270812988
+    },
+    {
+     "word": " nak",
+     "start": 38.36,
+     "end": 38.56,
+     "probability": 0.6354796886444092
+    },
+    {
+     "word": " buat",
+     "start": 38.56,
+     "end": 38.66,
+     "probability": 0.9992307424545288
+    },
+    {
+     "word": " kerja",
+     "start": 38.66,
+     "end": 39.06,
+     "probability": 0.9761263430118561
+    },
+    {
+     "word": " ke",
+     "start": 39.06,
+     "end": 39.12,
+     "probability": 0.9983928799629211
+    },
+    {
+     "word": " memang",
+     "start": 39.12,
+     "end": 39.42,
+     "probability": 0.9764566421508789
+    },
+    {
+     "word": " okay",
+     "start": 39.42,
+     "end": 39.88,
+     "probability": 0.38409191370010376
+    },
+    {
+     "word": " sangat",
+     "start": 39.88,
+     "end": 40.22,
+     "probability": 0.9978517293930054
+    },
+    {
+     "word": "-sangat.",
+     "start": 40.22,
+     "end": 40.66,
+     "probability": 0.997757613658905
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "seek": 2894,
+   "start": 40.66,
+   "end": 41.84,
+   "text": " Pakai je stand macam ni.",
+   "tokens": [
+    50959,
+    11543,
+    1301,
+    1506,
+    1463,
+    44921,
+    3867,
+    13,
+    51015
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.22099163462814775,
+   "compression_ratio": 1.7216494845360826,
+   "no_speech_prob": 0.025531021878123283,
+   "words": [
+    {
+     "word": " Pakai",
+     "start": 40.66,
+     "end": 41.08,
+     "probability": 0.9930639564990997
+    },
+    {
+     "word": " je",
+     "start": 41.08,
+     "end": 41.16,
+     "probability": 0.8908039331436157
+    },
+    {
+     "word": " stand",
+     "start": 41.16,
+     "end": 41.4,
+     "probability": 0.9953757524490356
+    },
+    {
+     "word": " macam",
+     "start": 41.4,
+     "end": 41.62,
+     "probability": 0.9993088245391846
+    },
+    {
+     "word": " ni.",
+     "start": 41.62,
+     "end": 41.84,
+     "probability": 0.9989029169082642
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "seek": 2894,
+   "start": 42.300000000000004,
+   "end": 46.36,
+   "text": " Haa. Fashion kan. Fashion kan. Siapa nak ni boleh grab kat link bawah. Harga murah sangat.",
+   "tokens": [
+    51044,
+    4064,
+    64,
+    13,
+    32782,
+    4608,
+    13,
+    32782,
+    4608,
+    13,
+    4909,
+    7961,
+    20332,
+    3867,
+    25835,
+    4444,
+    16536,
+    2113,
+    40463,
+    545,
+    13,
+    3653,
+    3680,
+    5257,
+    545,
+    31917,
+    13,
+    51246
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.22099163462814775,
+   "compression_ratio": 1.7216494845360826,
+   "no_speech_prob": 0.025531021878123283,
+   "words": [
+    {
+     "word": " Haa.",
+     "start": 42.300000000000004,
+     "end": 42.74,
+     "probability": 0.7167759835720062
+    },
+    {
+     "word": " Fashion",
+     "start": 43.02,
+     "end": 43.46,
+     "probability": 0.9955138564109802
+    },
+    {
+     "word": " kan.",
+     "start": 43.46,
+     "end": 43.66,
+     "probability": 0.5227072238922119
+    },
+    {
+     "word": " Fashion",
+     "start": 43.74,
+     "end": 43.94,
+     "probability": 0.8939036130905151
+    },
+    {
+     "word": " kan.",
+     "start": 43.94,
+     "end": 44.16,
+     "probability": 0.8739550709724426
+    },
+    {
+     "word": " Siapa",
+     "start": 44.16,
+     "end": 44.38,
+     "probability": 0.9944702088832855
+    },
+    {
+     "word": " nak",
+     "start": 44.38,
+     "end": 44.54,
+     "probability": 0.9867343902587891
+    },
+    {
+     "word": " ni",
+     "start": 44.54,
+     "end": 44.66,
+     "probability": 0.9984433054924011
+    },
+    {
+     "word": " boleh",
+     "start": 44.66,
+     "end": 44.84,
+     "probability": 0.8885113596916199
+    },
+    {
+     "word": " grab",
+     "start": 44.84,
+     "end": 45.08,
+     "probability": 0.5594825148582458
+    },
+    {
+     "word": " kat",
+     "start": 45.08,
+     "end": 45.16,
+     "probability": 0.7479608058929443
+    },
+    {
+     "word": " link",
+     "start": 45.16,
+     "end": 45.34,
+     "probability": 0.8522887825965881
+    },
+    {
+     "word": " bawah.",
+     "start": 45.34,
+     "end": 45.68,
+     "probability": 0.9993551671504974
+    },
+    {
+     "word": " Harga",
+     "start": 45.68,
+     "end": 45.86,
+     "probability": 0.9930211305618286
+    },
+    {
+     "word": " murah",
+     "start": 45.86,
+     "end": 46.24,
+     "probability": 0.9989638030529022
+    },
+    {
+     "word": " sangat.",
+     "start": 46.24,
+     "end": 46.36,
+     "probability": 0.9994080066680908
+    }
+   ]
+  }
+ ],
+ "language": "ms"
+}

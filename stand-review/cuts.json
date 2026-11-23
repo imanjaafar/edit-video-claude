@@ -1,0 +1,11 @@
+[
+ {"id":"hook",    "in":7.13,  "out":9.63,  "text":"Ya Allah, function weh! Boleh pusing-pusing"},
+ {"id":"intro",   "in":0.00,  "out":7.13,  "text":"Buat kerja pakai iPad ke, pakai tablet ke, kan macam Imel kan? Korang tengok ni, Imel punya stand iPad atau tablet ni."},
+ {"id":"besi",    "in":9.65,  "out":14.03, "text":"Lepas tu material dia bukan material biasa-biasa, material besi tebal tau."},
+ {"id":"jatuh",   "in":14.76, "out":20.28, "text":"So bila kita letak iPad ke tablet, dia takkan jatuh. Lepas tu kat bawah ni kan, dia ada anti-slip."},
+ {"id":"letak",   "in":22.70, "out":24.31, "text":"Letak je macam ni, haa, nampak tak?"},
+ {"id":"spin360", "in":25.07, "out":29.12, "text":"Boleh pusing-pusing lagi tu, 360 darjah. Haa, senang nak buat kerja."},
+ {"id":"kaki",    "in":30.33, "out":33.84, "text":"Dia punya kaki kan, kita boleh adjust tau nak tengok iPad macam mana."},
+ {"id":"guna",    "in":37.29, "out":42.05, "text":"Kalau tengok movie ke, nak buat kerja ke, memang okay sangat-sangat. Pakai je stand macam ni."},
+ {"id":"cta",     "in":44.18, "out":46.80, "text":"Siapa nak ni boleh grab kat link bawah. Harga murah sangat!"}
+]

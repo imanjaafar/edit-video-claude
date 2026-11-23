@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #ffffff;
+        --stroke: #111111;
+        --hl: #ffe600;
+        --accent: #ff3b5c;
+        --font-display: "Montserrat", "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--font-display); }
+      .vwrap { position: absolute; inset: 0; transform-origin: 50% 38%; }
+      .vwrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 5; }
+
+      /* captions */
+      .cap { position: absolute; left: 60px; right: 60px; top: 1150px; display: flex; justify-content: center; z-index: 10; }
+      .capin { text-align: center; font-weight: 900; font-size: 84px; line-height: 1.05; letter-spacing: -0.01em;
+               color: var(--ink); -webkit-text-stroke: 14px var(--stroke); paint-order: stroke fill;
+               text-shadow: 0 8px 18px rgba(0,0,0,0.45); text-transform: none; }
+      .capin .hl { color: var(--hl); }
+
+      /* hook title */
+      #hooktitle { position: absolute; left: 0; right: 0; top: 170px; text-align: center; z-index: 12; }
+      #hooktitle .l1 { display: inline-block; background: var(--accent); color: #fff; font-weight: 900; font-size: 74px;
+                       padding: 14px 34px; border-radius: 22px; transform: rotate(-2deg); box-shadow: 0 10px 0 #a3132e; }
+      #hooktitle .l2 { display: block; margin-top: 26px; color: var(--hl); font-weight: 900; font-size: 92px;
+                       -webkit-text-stroke: 16px var(--stroke); paint-order: stroke fill; }
+
+      /* badges */
+      .badge { position: absolute; left: 0; right: 0; top: 190px; display: flex; justify-content: center; z-index: 11; }
+      .bin { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 18px; font-weight: 900; font-size: 64px;
+              padding: 18px 38px; border-radius: 999px; border: 6px solid #111; box-shadow: 0 10px 0 #111; }
+      .bin .ico { font-size: 60px; line-height: 1; }
+      .steel .bin { background: linear-gradient(180deg, #f4f6f8, #aeb6bf 55%, #7d8791); color: #111; }
+      .green .bin { background: #22c55e; color: #fff; -webkit-text-stroke: 0; }
+      .yellow .bin { background: var(--hl); color: #111; }
+      .red .bin { background: var(--accent); color: #fff; }
+      #b-slip { top: 330px; }
+      #b-jatuh { top: 190px; }
+      .chip .bin { background: #fff; color: #111; font-size: 56px; padding: 14px 30px; }
+      #b-movie { justify-content: flex-start; padding-left: 70px; }
+      #b-kerja { justify-content: flex-end; padding-right: 70px; }
+      .shine { position: absolute; top: -20px; bottom: -20px; width: 90px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent);
+                transform: skewX(-20deg); }
+
+      /* 360 */
+      #spin360 { position: absolute; left: 50%; top: 150px; width: 300px; height: 300px; margin-left: -150px; z-index: 11; }
+      #spin360 .ring { position: absolute; inset: 0; }
+      #spin360 .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                      font-weight: 900; font-size: 92px; color: #fff; -webkit-text-stroke: 12px #111; paint-order: stroke fill; }
+
+      /* CTA */
+      #ctabox { position: absolute; left: 0; right: 0; top: 1420px; display: flex; flex-direction: column; align-items: center; z-index: 12; }
+      #ctabox .pill { background: var(--hl); color: #111; font-weight: 900; font-size: 60px; padding: 16px 40px; border-radius: 999px;
+                      border: 6px solid #111; box-shadow: 0 10px 0 #111; }
+      #ctabox .arrow { margin-top: 18px; font-size: 90px; line-height: 1; color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; font-weight: 900; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.88" data-width="1080" data-height="1920" data-fps="30">
+      <div class="vwrap" id="w-hook"><video id="v-hook" class="clip src" src="assets/source.mp4" data-start="0.0" data-duration="2.5" data-media-start="7.13" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-intro"><video id="v-intro" class="clip src" src="assets/source.mp4" data-start="2.5" data-duration="7.13" data-media-start="0.0" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-besi"><video id="v-besi" class="clip src" src="assets/source.mp4" data-start="9.63" data-duration="4.38" data-media-start="9.65" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-jatuh"><video id="v-jatuh" class="clip src" src="assets/source.mp4" data-start="14.01" data-duration="5.52" data-media-start="14.76" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-letak"><video id="v-letak" class="clip src" src="assets/source.mp4" data-start="19.53" data-duration="1.61" data-media-start="22.7" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-spin360"><video id="v-spin360" class="clip src" src="assets/source.mp4" data-start="21.14" data-duration="4.05" data-media-start="25.07" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-kaki"><video id="v-kaki" class="clip src" src="assets/source.mp4" data-start="25.19" data-duration="3.51" data-media-start="30.33" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-guna"><video id="v-guna" class="clip src" src="assets/source.mp4" data-start="28.7" data-duration="4.76" data-media-start="37.29" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-cta"><video id="v-cta" class="clip src" src="assets/source.mp4" data-start="33.46" data-duration="2.62" data-media-start="44.18" data-has-audio="true" data-fade-in="0.015" data-fade-out="0.03" data-track-index="0" playsinline></video></div>
+      <div class="vwrap" id="w-hold" style="transform: scale(1.1)"><img id="endframe" class="clip" src="assets/endframe.jpg" data-start="36.08" data-duration="0.8" data-track-index="1" alt="" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
+      <div id="flash"></div>
+      <div id="hooktitle" class="clip" data-start="0" data-duration="2.5" data-track-index="4">
+        <div class="l1">STAND iPAD BESI 🔥</div>
+        <div class="l2">PUSING 360°!</div>
+      </div>
+      <div id="spin360" class="clip" data-start="22.57" data-duration="1.12" data-track-index="4">
+        <svg class="ring" viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="128" fill="rgba(0,0,0,0.35)" stroke="#111" stroke-width="26" />
+          <path d="M150 22 A128 128 0 1 1 30 105" fill="none" stroke="#ffe600" stroke-width="18" stroke-linecap="round" />
+          <path d="M8 100 L34 132 L58 92 Z" fill="#ffe600" stroke="#111" stroke-width="4" />
+        </svg>
+        <div class="num">360°</div>
+      </div>
+      <div id="ctabox" class="clip" data-start="34.06" data-duration="2.82" data-track-index="4">
+        <div class="pill">🛒 GRAB KAT LINK BAWAH</div>
+        <div class="arrow">⬇</div>
+      </div>
+      <div id="b-besi" class="clip badge steel" data-start="12.38" data-duration="1.63" data-track-index="3"><div class="bin"><span class="shine"></span><span class="ico">🔩</span>BESI TEBAL</div></div>
+      <div id="b-jatuh" class="clip badge green" data-start="16.45" data-duration="3.08" data-track-index="3"><div class="bin"><span class="ico">✅</span>TAKKAN JATUH</div></div>
+      <div id="b-slip" class="clip badge yellow" data-start="18.61" data-duration="0.92" data-track-index="3"><div class="bin"><span class="ico">🛡️</span>ANTI-SLIP</div></div>
+      <div id="b-adjust" class="clip badge yellow" data-start="26.81" data-duration="1.89" data-track-index="3"><div class="bin"><span class="ico">📐</span>BOLEH ADJUST</div></div>
+      <div id="b-movie" class="clip badge chip" data-start="29.26" data-duration="4.2" data-track-index="3"><div class="bin"><span class="ico">🎬</span>MOVIE</div></div>
+      <div id="b-kerja" class="clip badge chip" data-start="30.06" data-duration="3.4" data-track-index="3"><div class="bin"><span class="ico">💻</span>KERJA</div></div>
+      <div id="b-murah" class="clip badge red" data-start="35.18" data-duration="1.7" data-track-index="3"><div class="bin"><span class="ico">💸</span>MURAH!</div></div>
+      <div id="cap0" class="clip cap" data-start="0.03" data-duration="0.44" data-track-index="2"><div class="capin"><span>YA</span> <span>ALLAH,</span></div></div>
+      <div id="cap1" class="clip cap" data-start="0.47" data-duration="0.76" data-track-index="2"><div class="capin"><span class="hl">FUNCTION</span> <span>WEH!</span></div></div>
+      <div id="cap2" class="clip cap" data-start="1.23" data-duration="1.27" data-track-index="2"><div class="capin"><span>BOLEH</span> <span class="hl">PUSING-PUSING</span></div></div>
+      <div id="cap3" class="clip cap" data-start="2.5" data-duration="0.52" data-track-index="2"><div class="capin"><span>BUAT</span> <span>KERJA</span></div></div>
+      <div id="cap4" class="clip cap" data-start="3.02" data-duration="0.86" data-track-index="2"><div class="capin"><span>PAKAI</span> <span class="hl">iPAD</span> <span>KE,</span></div></div>
+      <div id="cap5" class="clip cap" data-start="3.88" data-duration="0.92" data-track-index="2"><div class="capin"><span>PAKAI</span> <span class="hl">TABLET</span> <span>KE,</span></div></div>
+      <div id="cap6" class="clip cap" data-start="4.8" data-duration="1.0" data-track-index="2"><div class="capin"><span>MACAM</span> <span>IMEL</span> <span>KAN?</span></div></div>
+      <div id="cap7" class="clip cap" data-start="5.8" data-duration="0.95" data-track-index="2"><div class="capin"><span>KORANG</span> <span>TENGOK</span> <span>NI</span></div></div>
+      <div id="cap8" class="clip cap" data-start="6.75" data-duration="0.83" data-track-index="2"><div class="capin"><span>IMEL</span> <span>PUNYA</span></div></div>
+      <div id="cap9" class="clip cap" data-start="7.58" data-duration="0.86" data-track-index="2"><div class="capin"><span class="hl">STAND</span> <span>iPAD</span></div></div>
+      <div id="cap10" class="clip cap" data-start="8.44" data-duration="1.19" data-track-index="2"><div class="capin"><span>ATAU</span> <span>TABLET</span> <span>NI</span></div></div>
+      <div id="cap11" class="clip cap" data-start="9.64" data-duration="1.4" data-track-index="2"><div class="capin"><span>LEPAS</span> <span>TU</span> <span>MATERIAL</span> <span>DIA</span></div></div>
+      <div id="cap12" class="clip cap" data-start="11.04" data-duration="0.56" data-track-index="2"><div class="capin"><span>BUKAN</span> <span>MATERIAL</span></div></div>
+      <div id="cap13" class="clip cap" data-start="11.6" data-duration="0.56" data-track-index="2"><div class="capin"><span>BIASA-BIASA</span></div></div>
+      <div id="cap14" class="clip cap" data-start="12.16" data-duration="1.85" data-track-index="2"><div class="capin"><span>MATERIAL</span> <span class="hl">BESI</span> <span class="hl">TEBAL</span> <span>TAU!</span></div></div>
+      <div id="cap15" class="clip cap" data-start="14.03" data-duration="1.04" data-track-index="2"><div class="capin"><span>SO</span> <span>BILA</span> <span>KITA</span></div></div>
+      <div id="cap16" class="clip cap" data-start="15.07" data-duration="1.14" data-track-index="2"><div class="capin"><span>LETAK</span> <span>iPAD</span> <span>KE</span> <span>TABLET</span></div></div>
+      <div id="cap17" class="clip cap" data-start="16.21" data-duration="0.72" data-track-index="2"><div class="capin"><span>DIA</span> <span class="hl">TAKKAN</span> <span class="hl">JATUH!</span></div></div>
+      <div id="cap18" class="clip cap" data-start="16.93" data-duration="1.0" data-track-index="2"><div class="capin"><span>LEPAS</span> <span>TU</span> <span>KAT</span> <span>BAWAH</span> <span>NI</span></div></div>
+      <div id="cap19" class="clip cap" data-start="17.93" data-duration="0.66" data-track-index="2"><div class="capin"><span>DIA</span> <span>ADA</span></div></div>
+      <div id="cap20" class="clip cap" data-start="18.59" data-duration="0.94" data-track-index="2"><div class="capin"><span class="hl">ANTI-SLIP</span></div></div>
+      <div id="cap21" class="clip cap" data-start="19.53" data-duration="0.96" data-track-index="2"><div class="capin"><span>LETAK</span> <span>JE</span> <span>MACAM</span> <span>NI</span></div></div>
+      <div id="cap22" class="clip cap" data-start="20.49" data-duration="0.65" data-track-index="2"><div class="capin"><span>HAA,</span> <span>NAMPAK</span> <span>TAK?</span></div></div>
+      <div id="cap23" class="clip cap" data-start="21.15" data-duration="0.94" data-track-index="2"><div class="capin"><span>BOLEH</span> <span class="hl">PUSING-PUSING</span></div></div>
+      <div id="cap24" class="clip cap" data-start="22.09" data-duration="0.52" data-track-index="2"><div class="capin"><span>LAGI</span> <span>TU</span></div></div>
+      <div id="cap25" class="clip cap" data-start="22.61" data-duration="1.21" data-track-index="2"><div class="capin"><span class="hl">360</span> <span>DARJAH!</span></div></div>
+      <div id="cap26" class="clip cap" data-start="23.82" data-duration="0.55" data-track-index="2"><div class="capin"><span>HAA,</span></div></div>
+      <div id="cap27" class="clip cap" data-start="24.37" data-duration="0.82" data-track-index="2"><div class="capin"><span class="hl">SENANG</span> <span>NAK</span> <span>BUAT</span> <span>KERJA</span></div></div>
+      <div id="cap28" class="clip cap" data-start="25.2" data-duration="0.96" data-track-index="2"><div class="capin"><span>DIA</span> <span>PUNYA</span> <span class="hl">KAKI</span> <span>KAN</span></div></div>
+      <div id="cap29" class="clip cap" data-start="26.16" data-duration="1.24" data-track-index="2"><div class="capin"><span>KITA</span> <span>BOLEH</span> <span class="hl">ADJUST</span></div></div>
+      <div id="cap30" class="clip cap" data-start="27.4" data-duration="1.3" data-track-index="2"><div class="capin"><span>NAK</span> <span>TENGOK</span> <span>iPAD</span> <span>MACAM</span> <span>MANA</span></div></div>
+      <div id="cap31" class="clip cap" data-start="28.71" data-duration="1.1" data-track-index="2"><div class="capin"><span>KALAU</span> <span>TENGOK</span> <span class="hl">MOVIE</span> <span>KE,</span></div></div>
+      <div id="cap32" class="clip cap" data-start="29.81" data-duration="0.92" data-track-index="2"><div class="capin"><span>NAK</span> <span>BUAT</span> <span class="hl">KERJA</span> <span>KE,</span></div></div>
+      <div id="cap33" class="clip cap" data-start="30.73" data-duration="1.48" data-track-index="2"><div class="capin"><span>MEMANG</span> <span class="hl">OKAY</span> <span>SANGAT-SANGAT</span></div></div>
+      <div id="cap34" class="clip cap" data-start="32.21" data-duration="1.25" data-track-index="2"><div class="capin"><span>PAKAI</span> <span>JE</span> <span>STAND</span> <span>MACAM</span> <span>NI</span></div></div>
+      <div id="cap35" class="clip cap" data-start="33.47" data-duration="0.59" data-track-index="2"><div class="capin"><span>SIAPA</span> <span>NAK</span> <span>NI</span></div></div>
+      <div id="cap36" class="clip cap" data-start="34.06" data-duration="0.98" data-track-index="2"><div class="capin"><span>BOLEH</span> <span>GRAB</span> <span>KAT</span> <span class="hl">LINK</span> <span>BAWAH</span></div></div>
+      <div id="cap37" class="clip cap" data-start="35.04" data-duration="1.84" data-track-index="2"><div class="capin"><span>HARGA</span> <span class="hl">MURAH</span> <span>SANGAT!</span></div></div>
+      <audio id="sfx0" class="clip" src="assets/sfx/impact.wav" data-start="0.0" data-duration="0.9" data-volume="0.55" data-track-index="5"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/whoosh.wav" data-start="2.22" data-duration="0.55" data-volume="0.45" data-track-index="6"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/clang.wav" data-start="12.38" data-duration="1.0" data-volume="0.35" data-track-index="7"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/ding.wav" data-start="16.45" data-duration="1.2" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx4" class="clip" src="assets/sfx/pop.wav" data-start="18.61" data-duration="0.14" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="sfx5" class="clip" src="assets/sfx/swirl.wav" data-start="22.52" data-duration="0.7" data-volume="0.45" data-track-index="7"></audio>
+      <audio id="sfx6" class="clip" src="assets/sfx/click.wav" data-start="26.81" data-duration="0.32" data-volume="0.55" data-track-index="5"></audio>
+      <audio id="sfx7" class="clip" src="assets/sfx/pop.wav" data-start="29.26" data-duration="0.14" data-volume="0.45" data-track-index="6"></audio>
+      <audio id="sfx8" class="clip" src="assets/sfx/pop.wav" data-start="30.06" data-duration="0.14" data-volume="0.45" data-track-index="7"></audio>
+      <audio id="sfx9" class="clip" src="assets/sfx/whoosh.wav" data-start="33.16" data-duration="0.55" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/pop.wav" data-start="34.08" data-duration="0.14" data-volume="0.45" data-track-index="6"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/kaching.wav" data-start="35.18" data-duration="1.3" data-volume="0.45" data-track-index="7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#w-hook", {scale: 1.14, y: 40}, 0);
+      tl.set("#w-intro", {scale: 1.0, y: 0}, 0);
+      tl.set("#w-besi", {scale: 1.08, y: 30}, 0);
+      tl.set("#w-jatuh", {scale: 1.0, y: 0}, 0);
+      tl.set("#w-letak", {scale: 1.1, y: -40}, 0);
+      tl.set("#w-spin360", {scale: 1.0, y: 0}, 0);
+      tl.set("#w-kaki", {scale: 1.08, y: -30}, 0);
+      tl.set("#w-guna", {scale: 1.0, y: 0}, 0);
+      tl.set("#w-cta", {scale: 1.06, y: 0}, 0);
+      tl.fromTo("#w-hook", {scale: 1.3}, {scale: 1.14, duration: 0.35, ease: "power3.out"}, 0);
+      tl.fromTo("#w-hook", {x: 0}, {x: 0, keyframes: {x: [0, -14, 12, -8, 6, 0]}, duration: 0.3, ease: "none"}, 0.02);
+      tl.fromTo("#hooktitle .l1", {scale: 2.2, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)"}, 0.02);
+      tl.fromTo("#hooktitle .l2", {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.35);
+      tl.to("#hooktitle", {scale: 1.06, duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut"}, 0.7);
+      tl.to("#hooktitle", {opacity: 0, y: -40, duration: 0.2, ease: "power2.in"}, 2.3);
+      tl.fromTo("#flash", {opacity: 0.85}, {opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false}, 2.5);
+      tl.fromTo("#w-intro", {scale: 1.12}, {scale: 1.0, duration: 0.4, ease: "power3.out", immediateRender: false}, 2.5);
+      tl.fromTo("#cap0 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 0.03);
+      tl.fromTo("#cap1 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 0.47);
+      tl.fromTo("#cap2 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 1.23);
+      tl.fromTo("#cap3 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 2.5);
+      tl.fromTo("#cap4 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 3.02);
+      tl.fromTo("#cap5 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 3.88);
+      tl.fromTo("#cap6 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 4.8);
+      tl.fromTo("#cap7 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 5.8);
+      tl.fromTo("#cap8 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 6.75);
+      tl.fromTo("#cap9 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 7.58);
+      tl.fromTo("#cap10 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 8.44);
+      tl.fromTo("#cap11 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 9.64);
+      tl.fromTo("#cap12 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 11.04);
+      tl.fromTo("#cap13 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 11.6);
+      tl.fromTo("#cap14 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 12.16);
+      tl.fromTo("#cap15 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 14.03);
+      tl.fromTo("#cap16 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 15.07);
+      tl.fromTo("#cap17 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 16.21);
+      tl.fromTo("#cap18 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 16.93);
+      tl.fromTo("#cap19 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 17.93);
+      tl.fromTo("#cap20 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 18.59);
+      tl.fromTo("#cap21 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 19.53);
+      tl.fromTo("#cap22 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 20.49);
+      tl.fromTo("#cap23 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 21.15);
+      tl.fromTo("#cap24 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 22.09);
+      tl.fromTo("#cap25 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 22.61);
+      tl.fromTo("#cap26 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 23.82);
+      tl.fromTo("#cap27 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 24.37);
+      tl.fromTo("#cap28 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 25.2);
+      tl.fromTo("#cap29 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 26.16);
+      tl.fromTo("#cap30 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 27.4);
+      tl.fromTo("#cap31 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 28.71);
+      tl.fromTo("#cap32 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 29.81);
+      tl.fromTo("#cap33 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 30.73);
+      tl.fromTo("#cap34 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 32.21);
+      tl.fromTo("#cap35 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 33.47);
+      tl.fromTo("#cap36 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 34.06);
+      tl.fromTo("#cap37 .capin", {scale: 0.6, opacity: 0, y: 20}, {scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2.5)"}, 35.04);
+      tl.fromTo("#b-besi .bin", {scale: 0, rotation: -12, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}, 12.38);
+      tl.to("#b-besi .bin", {scale: 0.85, opacity: 0, duration: 0.15, ease: "power2.in"}, 13.86);
+      tl.fromTo("#b-jatuh .bin", {scale: 0, rotation: -12, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}, 16.45);
+      tl.to("#b-jatuh .bin", {scale: 0.85, opacity: 0, duration: 0.15, ease: "power2.in"}, 19.38);
+      tl.fromTo("#b-slip .bin", {scale: 0, rotation: -12, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}, 18.61);
+      tl.fromTo("#b-adjust .bin", {scale: 0, rotation: -12, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}, 26.81);
+      tl.to("#b-adjust .bin", {scale: 0.85, opacity: 0, duration: 0.15, ease: "power2.in"}, 28.55);
+      tl.fromTo("#b-movie .bin", {scale: 0, rotation: -12, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}, 29.26);
+      tl.to("#b-movie .bin", {scale: 0.85, opacity: 0, duration: 0.15, ease: "power2.in"}, 33.31);
+      tl.fromTo("#b-kerja .bin", {scale: 0, rotation: -12, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}, 30.06);
+      tl.to("#b-kerja .bin", {scale: 0.85, opacity: 0, duration: 0.15, ease: "power2.in"}, 33.31);
+      tl.fromTo("#b-murah .bin", {scale: 0, rotation: -12, opacity: 0}, {scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.4)"}, 35.18);
+      tl.to("#b-murah .bin", {scale: 0.85, opacity: 0, duration: 0.15, ease: "power2.in"}, 36.73);
+      tl.fromTo("#b-besi .shine", {x: -500}, {x: 700, duration: 0.7, ease: "power2.inOut"}, 12.58);
+      tl.fromTo("#spin360", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 22.57);
+      tl.fromTo("#spin360 .ring", {rotation: 0}, {rotation: 720, duration: 1.1, ease: "power2.inOut"}, 22.57);
+      tl.to("#spin360", {scale: 0.8, opacity: 0, duration: 0.2}, 23.49);
+      tl.fromTo("#ctabox", {y: 120, opacity: 0}, {y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)"}, 34.06);
+      tl.to("#ctabox .arrow", {y: 26, duration: 0.25, yoyo: true, repeat: 11, ease: "sine.inOut"}, 34.23);
+      tl.fromTo("#w-cta", {scale: 1.0}, {scale: 1.1, duration: 2.62, ease: "none"}, 33.46);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
