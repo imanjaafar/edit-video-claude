@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=block" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0b1d2a; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Montserrat",sans-serif; }
+.bg { position:absolute; left:50%; top:0; height:1920px; width:3439px; margin-left:-1719.5px; object-fit:cover; }
+.fgwrap { position:absolute; left:0; top:460px; width:2060px; height:1150px; transform-origin:1030.0px 50%; }
+.fgv { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+.fgband { position:absolute; left:0; right:0; top:460px; height:1150px; box-shadow:0 0 0 3px rgba(255,255,255,.85), 0 20px 60px rgba(0,0,0,.45);
+  pointer-events:none; z-index:5; }
+.cap { position:absolute; left:40px; right:40px; display:flex; justify-content:center; z-index:20; }
+.ci { text-align:center; font-weight:800; color:#fff; line-height:1.15; padding:14px 26px; border-radius:22px;
+  background:rgba(0,0,0,.42); text-shadow:0 2px 8px rgba(0,0,0,.35); }
+.ci .hl { color:#ffe600; }
+:root{--fx-ink:#ffffff;--fx-accent:#ffe600;--fx-hot:#ff3b5c;--fx-panel:#111111;--fx-paper:#ffffff;--fx-muted:#8a8a8a;--fx-good:#22c55e}
+
+.hfx { position:absolute; left:0; right:0; z-index:30; font-family:"Montserrat",sans-serif; }
+.hfx .hfx-ch, .hfx .hfx-ch2 { display:inline-block; }
+.hfx-full { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.hfx-mask { display:inline-block; overflow:hidden; vertical-align:bottom; padding:0 4px; }
+
+/* 01 kinetic hook */
+.hfx-hook { left:60px; right:60px; }
+.hfx-hook-row { font-weight:900; font-size:var(--sz); line-height:.92; letter-spacing:-.02em; color:var(--fx-ink);
+  -webkit-text-stroke:14px var(--fx-panel); paint-order:stroke fill; white-space:nowrap; }
+.hfx-hook-rise { color:var(--fx-accent); }
+.hfx-caret { color:var(--fx-accent); }
+
+/* 02 gravity drop */
+.hfx-grav { text-align:center; }
+.hfx-grav-small { font-family:"Playfair Display",serif; font-style:italic; font-size:calc(var(--sz)*.42); color:var(--fx-accent);
+  text-shadow:0 4px 16px rgba(0,0,0,.5); }
+.hfx-grav-big { white-space:nowrap; font-family:"Playfair Display",serif; font-weight:700; font-size:var(--sz); line-height:1; color:var(--fx-ink);
+  text-shadow:0 10px 30px rgba(0,0,0,.45); }
+
+/* 03 giant captions */
+.hfx-giant { left:50px; }
+.hfx-giant-slab { display:inline-flex; flex-direction:column; background:var(--fx-panel); padding:18px 36px 22px; }
+.hfx-giant-big { font-weight:900; font-size:var(--sz); line-height:.9; color:var(--fx-ink); transform-origin:left center; }
+.hfx-giant-small { font-family:"Playfair Display",serif; font-style:italic; font-size:calc(var(--sz)*.62); line-height:1.05; color:var(--fx-accent); }
+
+/* 04 prompt bar + shared caret */
+.hfx-prompt { display:flex; justify-content:center; }
+.hfx-bar { width:900px; background:var(--fx-paper); border-radius:40px; padding:22px 30px 26px; display:grid;
+  grid-template-columns:1fr 80px; grid-template-rows:auto auto; box-shadow:0 14px 40px rgba(0,0,0,.35); color:#111; }
+.hfx-bar-label { grid-column:1; font-size:24px; font-weight:800; letter-spacing:.2em; color:var(--fx-muted); }
+.hfx-bar-text { grid-column:1; font-size:52px; font-weight:600; white-space:nowrap; overflow:hidden; }
+.hfx-bar-send { grid-column:2; grid-row:1/3; align-self:center; justify-self:end; width:72px; height:72px; border-radius:50%;
+  background:var(--fx-panel); color:#fff; display:flex; align-items:center; justify-content:center; }
+.hfx-bar-caret { display:inline-block; width:4px; height:.95em; background:currentColor; vertical-align:-6px; margin-left:3px; }
+
+/* 05 storyboard deck */
+.hfx-card { position:absolute; top:0; aspect-ratio:9/16; border-radius:14px; overflow:hidden; border:6px solid #fff;
+  box-shadow:0 12px 30px rgba(0,0,0,.45); background:#222; }
+.hfx-card img { width:100%; height:100%; object-fit:cover; display:block; }
+
+/* 06 icon strike */
+.hfx-strike { text-align:center; }
+.hfx-tiles { display:flex; justify-content:center; gap:40px; }
+.hfx-tile { position:relative; width:210px; height:210px; border-radius:44px; background:var(--fx-paper); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; box-shadow:0 12px 30px rgba(0,0,0,.4); color:#111; }
+.hfx-tile-ico { font-size:110px; line-height:1; }
+.hfx-tile-lbl { position:absolute; left:-30px; right:-30px; top:225px; font-size:36px; font-weight:900; color:var(--fx-ink);
+  -webkit-text-stroke:9px var(--fx-panel); paint-order:stroke fill; }
+.hfx-strike-line { position:absolute; left:-20px; top:-20px; width:250px; height:250px; overflow:visible; }
+.hfx-strike-word { margin-top:80px; font-family:"Playfair Display",serif; font-style:italic; font-size:90px; color:var(--fx-ink);
+  text-shadow:0 4px 20px rgba(0,0,0,.5); }
+
+/* 07 file drop */
+.hfx-drop { display:flex; justify-content:center; }
+.hfx-zone { position:relative; width:820px; height:520px; border:5px dashed rgba(255,255,255,.45); border-radius:36px;
+  background:color-mix(in srgb, var(--fx-panel) 88%, transparent); display:flex; align-items:center; justify-content:center; }
+.hfx-zone-hint { color:var(--fx-ink); text-align:center; font-size:40px; font-weight:700; }
+.hfx-file { position:absolute; left:40px; right:40px; top:150px; height:220px; border-radius:24px; background:var(--fx-paper); color:#111;
+  display:flex; gap:26px; align-items:center; padding:20px; box-shadow:0 16px 40px rgba(0,0,0,.45); }
+.hfx-file img, .hfx-file-ph { width:110px; height:180px; object-fit:cover; border-radius:12px; background:#ccc; }
+.hfx-file-txt { flex:1; display:flex; flex-direction:column; gap:8px; }
+.hfx-file-txt b { font-size:38px; } .hfx-file-txt span { font-size:28px; color:#666; font-weight:600; }
+.hfx-file-bar { height:14px; border-radius:7px; background:#e5e5e5; overflow:hidden; margin-top:8px; }
+.hfx-file-bar i { display:block; height:100%; background:var(--fx-good); transform-origin:left; }
+
+/* 08 NLE timeline */
+.hfx-nlebox { display:flex; justify-content:center; }
+.hfx-nle { position:relative; width:1040px; background:#15171a; border-radius:22px; padding:18px 20px 22px; box-shadow:0 -10px 40px rgba(0,0,0,.4);
+  color:#cfd3d8; font-family:"JetBrains Mono",monospace; }
+.hfx-nle-head { display:flex; justify-content:space-between; align-items:center; font-size:26px; margin-bottom:10px; }
+.hfx-nle-head b { font-family:"Montserrat",sans-serif; color:#fff; } .hfx-nle-tc { color:var(--fx-accent); font-size:30px; }
+.hfx-nle-ruler { position:relative; height:28px; margin-left:60px; font-size:16px; color:#7d848c; }
+.hfx-nle-ruler span { position:absolute; top:0; }
+.hfx-nle-track { display:flex; align-items:center; gap:12px; margin-top:10px; }
+.hfx-nle-track em { width:48px; font-style:normal; font-size:20px; color:#7d848c; }
+.hfx-nle-row { position:relative; width:960px; height:110px; display:flex; gap:4px; }
+.hfx-nle-row.wave { height:80px; background:#1e2a22; border-radius:8px; }
+.hfx-nle-row.wave i { position:absolute; bottom:50%; transform:translateY(50%); background:#5fd38a; border-radius:3px; }
+.hfx-nle-clip { height:110px; border-radius:8px; overflow:hidden; border:3px solid var(--fx-accent); transform-origin:left; flex:none; }
+.hfx-nle-clip img { width:100%; height:100%; object-fit:cover; display:block; }
+.hfx-nle-head-line { position:absolute; left:80px; top:70px; bottom:16px; width:4px; background:var(--fx-hot); border-radius:2px; }
+.hfx-nle-head-line::before { content:""; position:absolute; top:-10px; left:-10px; border:12px solid transparent; border-top-color:var(--fx-hot); }
+
+/* 09 jiggle delete */
+.hfx-jigbox { display:flex; justify-content:center; }
+.hfx-jig { position:relative; width:980px; height:360px; background:color-mix(in srgb, var(--fx-paper) 92%, transparent); border-radius:40px;
+  box-shadow:0 14px 40px rgba(0,0,0,.4); color:#111; }
+.hfx-jig-head { display:flex; justify-content:space-between; padding:26px 40px 0; font-size:24px; letter-spacing:.15em; color:var(--fx-hot); }
+.hfx-jig-count { position:relative; color:#888; letter-spacing:0; }
+.hfx-jig-count .b { position:absolute; right:0; top:0; white-space:nowrap; }
+.hfx-jig-row { position:relative; height:280px; }
+.hfx-app { position:absolute; top:40px; width:190px; text-align:center; }
+.hfx-app-ico { position:relative; width:170px; height:170px; margin:0 auto; border-radius:40px; background:#fff; border:3px solid #e3e3e3;
+  display:flex; align-items:center; justify-content:center; font-size:96px; box-shadow:0 6px 14px rgba(0,0,0,.15); }
+.hfx-app-minus { position:absolute; left:-14px; top:-14px; width:50px; height:50px; border-radius:50%; background:#777; color:#fff;
+  font-size:44px; line-height:44px; font-weight:900; }
+.hfx-app-lbl { font-size:28px; font-weight:700; margin-top:10px; }
+
+/* 10/11/12 graded footage overlays */
+.hfx-gradebox, .hfx-eyebox, .hfx-filmbox { top:0; height:1920px; z-index:25; }
+.hfx-wipe-line { position:absolute; left:0; top:0; width:6px; height:1920px; margin-left:-3px; background:#fff; box-shadow:0 0 20px rgba(0,0,0,.4); }
+.hfx-wipe-knob { position:absolute; top:880px; left:-42px; width:90px; height:90px; border-radius:50%; background:#fff; color:#111;
+  display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:900; box-shadow:0 6px 20px rgba(0,0,0,.4); }
+.hfx-wipe-tag { position:absolute; top:1000px; font-family:"JetBrains Mono",monospace; font-size:30px; color:#fff; background:rgba(0,0,0,.55);
+  padding:8px 16px; border-radius:8px; letter-spacing:.15em; white-space:nowrap; }
+.hfx-wipe-tag.l { right:30px; } .hfx-wipe-tag.r { left:30px; }
+.hfx-eye-tool { position:absolute; left:0; top:0; filter:drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+.hfx-pal { position:absolute; left:50px; right:50px; background:var(--fx-paper); border-radius:28px; padding:20px 26px; color:#111;
+  box-shadow:0 14px 40px rgba(0,0,0,.4); transform-origin:center; }
+.hfx-pal-head { display:flex; justify-content:space-between; font-size:22px; letter-spacing:.15em; color:#888; margin-bottom:12px; }
+.hfx-pal-row { display:flex; gap:14px; }
+.hfx-swatch { flex:1; display:flex; align-items:center; gap:10px; font-family:"JetBrains Mono",monospace; font-size:20px; font-weight:700; }
+.hfx-swatch i { width:54px; height:54px; border-radius:12px; border:3px solid #111; flex:none; }
+.hfx-lb { position:absolute; left:0; right:0; height:210px; background:#000; }
+.hfx-lb.t { top:0; transform-origin:top; } .hfx-lb.b { bottom:0; transform-origin:bottom; }
+.hfx-film-label { position:absolute; left:0; right:0; bottom:80px; text-align:center; color:#fff; font-family:"JetBrains Mono",monospace;
+  font-size:30px; letter-spacing:.25em; }
+
+/* 13 title card */
+.hfx-titlebox { top:0; height:1920px; z-index:40; }
+.hfx-tc { position:absolute; inset:0; background:var(--fx-panel); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.hfx-tc-time { position:absolute; top:520px; font-family:"JetBrains Mono",monospace; font-size:34px; letter-spacing:.2em; color:var(--fx-accent); }
+.hfx-tc-kicker { font-size:34px; font-weight:800; letter-spacing:.3em; color:var(--fx-accent); margin-bottom:30px; }
+.hfx-tc-title { text-align:center; }
+.hfx-tc-line { overflow:hidden; font-family:"Playfair Display",serif; font-weight:500; font-size:190px; line-height:1.02; color:var(--fx-ink); }
+.hfx-tc-line span { display:inline-block; }
+.hfx-tc-rule { width:220px; height:5px; background:var(--fx-accent); margin-top:44px; transform-origin:center; }
+
+/* 14 playing grid */
+.hfx-gtile { position:absolute; border-radius:22px; overflow:hidden; border:6px solid #fff; box-shadow:0 12px 30px rgba(0,0,0,.45); }
+.hfx-gtile video { width:100%; height:100%; object-fit:cover; display:block; }
+.hfx-grid-label { position:absolute; left:0; right:0; text-align:center; font-weight:900; font-size:64px; color:var(--fx-ink);
+  -webkit-text-stroke:12px var(--fx-panel); paint-order:stroke fill; }
+
+/* 15 reel feed */
+.hfx-feed { top:0; height:1920px; overflow:hidden; z-index:40; background:#000; }
+.hfx-reel-col { position:absolute; left:0; top:0; width:1080px; }
+.hfx-reel { position:absolute; left:0; width:1080px; height:1920px; overflow:hidden; }
+.hfx-reel video { width:100%; height:100%; object-fit:cover; display:block; }
+.hfx-reel-shade { position:absolute; inset:0; background:linear-gradient(180deg, transparent 60%, rgba(0,0,0,.6)); }
+.hfx-reel-meta { position:absolute; left:40px; right:200px; bottom:230px; color:#fff; display:flex; flex-direction:column; gap:10px; }
+.hfx-reel-meta b { font-size:40px; } .hfx-reel-meta span { font-size:34px; font-weight:600; }
+.hfx-reel-rail { position:absolute; right:30px; bottom:320px; display:flex; flex-direction:column; gap:34px; align-items:center; color:#fff;
+  font-size:26px; font-weight:700; filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.hfx-reel-rail div { display:flex; flex-direction:column; align-items:center; gap:4px; }
+
+/* 16 video card */
+.hfx-vcbox { display:flex; justify-content:center; }
+.hfx-vc { width:900px; background:var(--fx-panel); border-radius:30px; overflow:hidden; box-shadow:0 16px 44px rgba(0,0,0,.45); }
+.hfx-vc-media { position:relative; height:506px; overflow:hidden; }
+.hfx-vc-media video { width:100%; height:100%; object-fit:cover; display:block; }
+.hfx-vc-play { position:absolute; left:50%; top:50%; width:130px; height:130px; margin:-65px 0 0 -65px; border-radius:50%;
+  background:rgba(255,255,255,.9); color:#111; font-size:56px; display:flex; align-items:center; justify-content:center; padding-left:10px; }
+.hfx-vc-prog { position:absolute; left:0; right:0; bottom:0; height:10px; background:rgba(255,255,255,.3); }
+.hfx-vc-prog i { display:block; height:100%; background:var(--fx-hot); transform-origin:left; }
+.hfx-vc-txt { padding:26px 34px 30px; display:flex; flex-direction:column; gap:8px; }
+.hfx-vc-txt b { font-family:"Playfair Display",serif; font-weight:500; font-size:62px; color:var(--fx-ink); line-height:1; }
+.hfx-vc-txt span { font-size:28px; font-weight:700; letter-spacing:.12em; color:var(--fx-accent); text-transform:uppercase; }
+
+/* 17 checklist */
+.hfx-ckbox { left:auto; width:400px; }
+.hfx-ck { position:relative; background:color-mix(in srgb, var(--fx-panel) 92%, transparent); border-radius:22px; padding:20px 18px 18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.4); color:rgba(255,255,255,.55); }
+.hfx-ck-head { display:flex; justify-content:space-between; font-size:20px; letter-spacing:.18em; color:var(--fx-accent); margin-bottom:10px; padding:0 8px; }
+.hfx-ck-count { font-family:"JetBrains Mono",monospace; letter-spacing:0; color:#fff; }
+.hfx-ck ul { list-style:none; position:relative; z-index:2; }
+.hfx-ck li { display:flex; align-items:center; gap:12px; height:56px; padding:0 12px; font-size:28px; font-weight:800; }
+.hfx-ck li .n { font-family:"JetBrains Mono",monospace; font-size:20px; opacity:.7; } .hfx-ck li .t { flex:1; }
+.hfx-ck li .k { color:var(--fx-good); transform:scale(0); }
+.hfx-ck-hl { position:absolute; left:18px; right:18px; top:62px; height:56px; background:var(--fx-accent); border-radius:12px; z-index:1; }
+
+/* 18/19 comments */
+.hfx-ctabox, .hfx-cdrop { display:flex; flex-direction:column; align-items:center; gap:18px; }
+.hfx-cm { width:900px; min-height:120px; background:var(--fx-paper); border-radius:60px; padding:18px 26px; display:flex; align-items:center; gap:22px;
+  box-shadow:0 14px 40px rgba(0,0,0,.35); color:#111; }
+.hfx-av { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--fx-accent), var(--fx-hot)); flex:none; }
+.hfx-av.s { width:64px; height:64px; background:linear-gradient(135deg, #7dd3fc, #6366f1); }
+.hfx-cm-body { flex:1; }
+.hfx-cm-ph { font-size:40px; color:#9a9a9a; font-weight:600; }
+.hfx-cm-user { font-size:24px; color:#888; font-weight:700; }
+.hfx-cm-text { font-size:54px; font-weight:900; letter-spacing:.02em; }
+.hfx-cm-send { width:76px; height:76px; border-radius:50%; background:var(--fx-panel); color:#fff; display:flex; align-items:center; justify-content:center; }
+.hfx-cm-post { font-size:34px; font-weight:800; color:#fff; background:#c9c9c9; padding:12px 24px; border-radius:30px; }
+.hfx-cm-heart { display:none; width:76px; height:76px; align-items:center; justify-content:center; }
+.hfx-reply { width:820px; margin-left:80px; background:#fff; border-radius:34px; padding:18px 24px; display:flex; gap:18px; align-items:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.3); color:#111; }
+.hfx-reply-text { font-size:38px; font-weight:800; }
+.hfx-big-word { font-weight:900; font-size:var(--sz); line-height:1; color:var(--fx-ink); -webkit-text-stroke:16px var(--fx-panel); paint-order:stroke fill; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="13.15" data-width="1080" data-height="1920" data-fps="30">
+<video id="bg-hook" class="clip bg" data-layout-allow-occlusion src="assets/source.mp4" data-start="0.0" data-duration="2.05" data-media-start="8.8" muted playsinline data-color-grading='{"effects":{"blur":1},"adjust":{"exposure":-0.35,"saturation":0.1}}'></video>
+<div class="fgwrap" id="w-hook"><video id="fg-hook" class="clip fgv" src="assets/source.mp4" data-start="0.0" data-duration="2.05" data-media-start="8.8" data-has-audio="true" data-volume="0.55" data-fade-in="0.08" data-fade-out="0.08" playsinline></video><video id="mk-hook" class="clip fgv mosaic" src="assets/source.mp4" data-start="0.0" data-duration="2.05" data-media-start="8.8" muted playsinline data-color-grading='{"effects":{"pixelate":0.78}}'></video></div>
+<video id="bg-produk" class="clip bg" data-layout-allow-occlusion src="assets/source.mp4" data-start="2.05" data-duration="2.9" data-media-start="18.3" muted playsinline data-color-grading='{"effects":{"blur":1},"adjust":{"exposure":-0.35,"saturation":0.1}}'></video>
+<div class="fgwrap" id="w-produk"><video id="fg-produk" class="clip fgv" src="assets/source.mp4" data-start="2.05" data-duration="2.9" data-media-start="18.3" data-has-audio="true" data-volume="0.55" data-fade-in="0.08" data-fade-out="0.08" playsinline></video></div>
+<video id="bg-chill" class="clip bg" data-layout-allow-occlusion src="assets/source.mp4" data-start="4.95" data-duration="3.2" data-media-start="4.6" muted playsinline data-color-grading='{"effects":{"blur":1},"adjust":{"exposure":-0.35,"saturation":0.1}}'></video>
+<div class="fgwrap" id="w-chill"><video id="fg-chill" class="clip fgv" src="assets/source.mp4" data-start="4.95" data-duration="3.2" data-media-start="4.6" data-has-audio="true" data-volume="0.55" data-fade-in="0.08" data-fade-out="0.08" playsinline></video><video id="mk-chill" class="clip fgv mosaic" src="assets/source.mp4" data-start="4.95" data-duration="3.2" data-media-start="4.6" muted playsinline data-color-grading='{"effects":{"pixelate":0.78}}'></video></div>
+<video id="bg-float" class="clip bg" data-layout-allow-occlusion src="assets/source.mp4" data-start="8.15" data-duration="2.4" data-media-start="13.0" muted playsinline data-color-grading='{"effects":{"blur":1},"adjust":{"exposure":-0.35,"saturation":0.1}}'></video>
+<div class="fgwrap" id="w-float"><video id="fg-float" class="clip fgv" src="assets/source.mp4" data-start="8.15" data-duration="2.4" data-media-start="13.0" data-has-audio="true" data-volume="0.55" data-fade-in="0.08" data-fade-out="0.08" playsinline></video><video id="mk-float" class="clip fgv mosaic" src="assets/source.mp4" data-start="8.15" data-duration="2.4" data-media-start="13.0" muted playsinline data-color-grading='{"effects":{"pixelate":0.78}}'></video></div>
+<video id="bg-end" class="clip bg" data-layout-allow-occlusion src="assets/source.mp4" data-start="10.55" data-duration="1.4" data-media-start="22.7" muted playsinline data-color-grading='{"effects":{"blur":1},"adjust":{"exposure":-0.35,"saturation":0.1}}'></video>
+<div class="fgwrap" id="w-end"><video id="fg-end" class="clip fgv" src="assets/source.mp4" data-start="10.55" data-duration="1.4" data-media-start="22.7" data-has-audio="true" data-volume="0.55" data-fade-in="0.08" data-fade-out="0.08" playsinline></video></div>
+<img id="hold" class="clip" src="assets/endframe.jpg" alt="" data-start="11.95" data-duration="1.2" data-track-index="2" style="position:absolute;left:0;top:460px;width:2060px;height:1150px;transform:translateX(-593.0px)" />
+<div class="fgband"></div>
+<div id="fx-hook-1" class="clip hfx hfx-hook" data-start="0.05" data-duration="2.0" data-track-index="20" style="top:66px;--sz:96px"><div class="hfx-hook-row hfx-hook-typed"><span class="hfx-mask" data-layout-allow-overflow><span class="hfx-ch">P</span><span class="hfx-ch">O</span><span class="hfx-ch">V</span><span class="hfx-ch">:</span></span><span class="hfx-caret">_</span></div><div class="hfx-hook-row hfx-hook-rise"><span class="hfx-mask" data-layout-allow-overflow><span class="hfx-ch">1</span><span class="hfx-ch">0</span><span class="hfx-ch">0</span><span class="hfx-ch">K</span><span class="hfx-ch">G</span><span class="hfx-ch">&nbsp;</span><span class="hfx-ch">P</span><span class="hfx-ch">U</span><span class="hfx-ch">N</span></span></div><div class="hfx-hook-row hfx-hook-rise"><span class="hfx-mask" data-layout-allow-overflow><span class="hfx-ch">B</span><span class="hfx-ch">O</span><span class="hfx-ch">L</span><span class="hfx-ch">E</span><span class="hfx-ch">H</span><span class="hfx-ch">&nbsp;</span><span class="hfx-ch">T</span><span class="hfx-ch">A</span><span class="hfx-ch">M</span><span class="hfx-ch">P</span><span class="hfx-ch">U</span><span class="hfx-ch">N</span><span class="hfx-ch">G</span></span></div></div>
+<div id="fx-giant-2" class="clip hfx hfx-giant" data-start="2.15" data-duration="2.75" data-track-index="20" style="top:130px;--sz:118px"><div class="hfx-giant-slab"><span class="hfx-giant-big">MAX 100KG</span><span class="hfx-giant-small"><span class="hfx-ch">t</span><span class="hfx-ch">e</span><span class="hfx-ch">t</span><span class="hfx-ch">a</span><span class="hfx-ch">p</span><span class="hfx-ch">&nbsp;</span><span class="hfx-ch">s</span><span class="hfx-ch">t</span><span class="hfx-ch">e</span><span class="hfx-ch">a</span><span class="hfx-ch">d</span><span class="hfx-ch">y</span><span class="hfx-ch">.</span></span></div></div>
+<div id="fx-grav-3" class="clip hfx hfx-grav" data-start="8.2" data-duration="2.3" data-track-index="20" style="top:150px;--sz:150px"><div class="hfx-grav-small">rasa macam</div><div class="hfx-grav-big" data-layout-allow-overflow><span class="hfx-ch">C</span><span class="hfx-ch">U</span><span class="hfx-ch">T</span><span class="hfx-ch">I</span><span class="hfx-ch">-</span><span class="hfx-ch">C</span><span class="hfx-ch">U</span><span class="hfx-ch">T</span><span class="hfx-ch">I</span></div></div>
+<div id="fx-cta-4" class="clip hfx hfx-ctabox" data-start="10.6" data-duration="2.55" data-track-index="20" style="top:150px"><div class="hfx-cm"><div class="hfx-av"></div><div class="hfx-cm-body"><div class="hfx-cm-ph">Tambah komen...</div><div class="hfx-cm-user">kamu · baru</div><div class="hfx-cm-text"><span class="hfx-ch">N</span><span class="hfx-ch">A</span><span class="hfx-ch">K</span><span class="hfx-bar-caret"></span></div></div><div class="hfx-cm-send"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="hfx-cm-heart"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z" fill="rgba(0,0,0,0)" stroke="var(--fx-hot)" stroke-width="2.2"/></svg></div></div><div class="hfx-reply"><div class="hfx-av s"></div><div><div class="hfx-cm-user">admin · baru</div><div class="hfx-reply-text">Link kat bawah ya 🛒</div></div></div></div>
+<audio id="fxs0" class="clip" src="assets/sfx/impact.wav" data-start="0.05" data-duration="0.9" data-volume="0.5" data-track-index="40"></audio>
+<audio id="fxs1" class="clip" src="assets/sfx/whoosh.wav" data-start="0.3" data-duration="0.55" data-volume="0.3" data-track-index="41"></audio>
+<audio id="fxs2" class="clip" src="assets/sfx/whoosh.wav" data-start="1.87" data-duration="0.55" data-volume="0.22" data-track-index="42"></audio>
+<audio id="fxs3" class="clip" src="assets/sfx/whoosh.wav" data-start="2.15" data-duration="0.55" data-volume="0.35" data-track-index="43"></audio>
+<audio id="fxs4" class="clip" src="assets/sfx/pop.wav" data-start="2.6" data-duration="0.14" data-volume="0.4" data-track-index="40"></audio>
+<audio id="fxs5" class="clip" src="assets/sfx/whoosh.wav" data-start="4.77" data-duration="0.55" data-volume="0.22" data-track-index="41"></audio>
+<audio id="fxs6" class="clip" src="assets/sfx/pop.wav" data-start="5.05" data-duration="0.14" data-volume="0.3" data-track-index="42"></audio>
+<audio id="fxs7" class="clip" src="assets/sfx/pop.wav" data-start="6.65" data-duration="0.14" data-volume="0.3" data-track-index="43"></audio>
+<audio id="fxs8" class="clip" src="assets/sfx/whoosh.wav" data-start="7.97" data-duration="0.55" data-volume="0.22" data-track-index="40"></audio>
+<audio id="fxs9" class="clip" src="assets/sfx/thud.wav" data-start="8.75" data-duration="0.35" data-volume="0.6" data-track-index="41"></audio>
+<audio id="fxs10" class="clip" src="assets/sfx/whoosh.wav" data-start="10.37" data-duration="0.55" data-volume="0.22" data-track-index="42"></audio>
+<audio id="fxs11" class="clip" src="assets/sfx/keytap.wav" data-start="11.0" data-duration="0.05" data-volume="0.3" data-track-index="43"></audio>
+<audio id="fxs12" class="clip" src="assets/sfx/keytap.wav" data-start="11.12" data-duration="0.05" data-volume="0.3" data-track-index="40"></audio>
+<audio id="fxs13" class="clip" src="assets/sfx/keytap.wav" data-start="11.24" data-duration="0.05" data-volume="0.3" data-track-index="41"></audio>
+<audio id="fxs14" class="clip" src="assets/sfx/pop.wav" data-start="11.35" data-duration="0.14" data-volume="0.3" data-track-index="42"></audio>
+<audio id="fxs15" class="clip" src="assets/sfx/send.wav" data-start="11.61" data-duration="0.28" data-volume="0.4" data-track-index="43"></audio>
+<audio id="fxs16" class="clip" src="assets/sfx/pop.wav" data-start="11.91" data-duration="0.14" data-volume="0.35" data-track-index="40"></audio>
+<audio id="fxs17" class="clip" src="assets/sfx/ding.wav" data-start="12.11" data-duration="1.2" data-volume="0.25" data-track-index="41"></audio>
+<div id="cap0" class="clip cap" data-start="5.05" data-duration="1.6" data-track-index="50" style="top:210px"><div class="ci" style="font-size:60px">baring je… terus <span class="hl">lupa</span> <span class="hl">dunia</span> 🫠</div></div>
+<div id="cap1" class="clip cap" data-start="6.65" data-duration="1.45" data-track-index="50" style="top:210px"><div class="ci" style="font-size:60px">takde rasa nak <span class="hl">tenggelam</span> langsung 👌</div></div>
+<div id="cap2" class="clip cap" data-start="11.35" data-duration="1.8" data-track-index="50" style="top:1630px"><div class="ci" style="font-size:50px">pelampung hammock 🛒 <span class="hl">link</span> kat bawah</div></div>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="13.15" data-volume="0.32" data-fade-out="0.8" data-track-index="60"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set("#w-hook", {x: -531.2}, 0.0);
+tl.to("#w-hook", {x: -613.6, duration: 2.05, ease: "sine.inOut"}, 0.0);
+tl.set("#mk-hook", {clipPath: "polygon(64.09% 50.90%,62.72% 54.73%,61.47% 57.87%,59.73% 59.86%,57.80% 60.43%,56.22% 60.86%,54.73% 61.27%,53.11% 61.71%,51.06% 62.28%,48.17% 62.65%,45.82% 60.12%,44.01% 56.04%,44.17% 50.90%,47.03% 47.20%,49.44% 45.43%,51.02% 44.26%,52.29% 43.32%,53.47% 42.45%,54.73% 41.52%,56.31% 40.36%,58.70% 38.60%,62.94% 36.19%,65.89% 39.36%,66.02% 45.48%)"}, 0.0);
+tl.to("#mk-hook", {clipPath: "polygon(64.54% 49.08%,62.71% 52.60%,61.34% 55.26%,59.76% 56.94%,58.13% 57.65%,56.73% 58.21%,55.37% 58.75%,53.83% 59.36%,51.79% 60.17%,48.80% 60.84%,46.26% 58.49%,44.52% 54.28%,44.95% 49.08%,48.04% 45.56%,50.39% 43.93%,51.91% 42.88%,53.10% 42.05%,54.20% 41.29%,55.37% 40.48%,56.80% 39.48%,58.94% 37.99%,62.95% 35.49%,66.15% 37.93%,66.77% 43.61%)", duration: 0.1, ease: "none"}, 0.0);
+tl.to("#mk-hook", {clipPath: "polygon(64.17% 48.57%,61.70% 51.64%,60.07% 53.50%,58.68% 54.62%,57.49% 55.33%,56.41% 55.97%,55.31% 56.63%,53.98% 57.42%,52.09% 58.55%,48.83% 60.17%,45.83% 58.37%,43.99% 54.00%,44.48% 48.57%,47.77% 44.96%,50.19% 43.28%,51.75% 42.20%,52.98% 41.35%,54.11% 40.57%,55.31% 39.74%,56.78% 38.71%,58.97% 37.19%,63.17% 34.50%,66.55% 36.95%,67.20% 42.86%)", duration: 0.1, ease: "none"}, 0.1);
+tl.to("#mk-hook", {clipPath: "polygon(64.45% 47.61%,61.90% 50.81%,60.26% 52.81%,58.82% 54.03%,57.52% 54.72%,56.38% 55.32%,55.23% 55.93%,53.88% 56.64%,52.00% 57.63%,48.78% 59.16%,45.75% 57.41%,44.07% 52.96%,44.13% 47.61%,47.17% 43.74%,49.88% 42.07%,51.56% 41.04%,52.85% 40.24%,54.02% 39.53%,55.23% 38.78%,56.68% 37.89%,58.77% 36.60%,62.73% 34.17%,66.36% 36.09%,67.24% 41.84%)", duration: 0.1, ease: "none"}, 0.2);
+tl.to("#mk-hook", {clipPath: "polygon(64.05% 46.96%,61.52% 50.11%,59.92% 52.10%,58.53% 53.37%,57.27% 54.13%,56.12% 54.74%,54.96% 55.35%,53.59% 56.07%,51.70% 57.07%,48.47% 58.57%,45.51% 56.73%,44.19% 52.13%,44.18% 46.96%,46.82% 43.06%,49.57% 41.40%,51.27% 40.37%,52.57% 39.58%,53.74% 38.87%,54.96% 38.13%,56.41% 37.25%,58.49% 35.99%,62.41% 33.62%,65.96% 35.59%,66.81% 41.28%)", duration: 0.1, ease: "none"}, 0.3);
+tl.to("#mk-hook", {clipPath: "polygon(63.71% 46.04%,61.45% 49.18%,59.95% 51.26%,58.72% 52.88%,57.46% 53.97%,56.17% 54.51%,54.90% 55.03%,53.47% 55.63%,51.56% 56.42%,48.63% 57.29%,46.02% 55.23%,45.00% 50.80%,45.06% 46.04%,46.46% 41.99%,49.16% 40.10%,51.01% 39.07%,52.41% 38.29%,53.64% 37.60%,54.90% 36.90%,56.40% 36.07%,58.49% 34.90%,62.11% 33.14%,65.19% 35.41%,65.95% 40.74%)", duration: 0.1, ease: "none"}, 0.4);
+tl.to("#mk-hook", {clipPath: "polygon(63.23% 44.95%,61.05% 48.08%,59.59% 50.19%,58.40% 51.91%,57.12% 53.01%,55.82% 53.70%,54.51% 54.33%,53.00% 55.06%,50.93% 56.05%,47.92% 56.76%,45.72% 54.04%,45.04% 49.49%,45.38% 44.95%,46.95% 41.32%,49.33% 39.59%,50.96% 38.57%,52.21% 37.79%,53.34% 37.09%,54.51% 36.35%,55.93% 35.47%,57.98% 34.19%,61.54% 32.37%,64.45% 34.67%,65.22% 39.81%)", duration: 0.1, ease: "none"}, 0.5);
+tl.to("#mk-hook", {clipPath: "polygon(62.83% 43.96%,60.60% 46.97%,59.14% 48.95%,57.97% 50.52%,56.76% 51.56%,55.57% 52.33%,54.31% 53.04%,52.83% 53.89%,50.73% 55.08%,47.73% 55.75%,45.63% 52.94%,45.05% 48.40%,45.46% 43.96%,46.89% 40.40%,49.16% 38.63%,50.72% 37.53%,51.96% 36.66%,53.11% 35.94%,54.31% 35.21%,55.75% 34.32%,57.83% 33.06%,61.34% 31.38%,64.16% 33.77%,64.88% 38.89%)", duration: 0.1, ease: "none"}, 0.6);
+tl.to("#mk-hook", {clipPath: "polygon(62.99% 42.42%,60.67% 45.44%,59.18% 47.38%,58.00% 48.90%,56.81% 49.94%,55.64% 50.80%,54.38% 51.67%,52.84% 52.74%,50.55% 54.32%,47.54% 54.68%,45.50% 51.60%,45.27% 46.79%,45.77% 42.42%,47.74% 39.23%,49.79% 37.67%,51.17% 36.66%,52.27% 35.86%,53.29% 35.13%,54.38% 34.36%,55.73% 33.41%,57.75% 31.98%,61.39% 29.86%,64.29% 32.17%,65.06% 37.29%)", duration: 0.1, ease: "none"}, 0.7);
+tl.to("#mk-hook", {clipPath: "polygon(64.08% 41.38%,61.45% 44.66%,59.79% 46.72%,58.49% 48.30%,57.21% 49.40%,55.93% 50.11%,54.62% 50.80%,53.09% 51.61%,50.96% 52.74%,47.84% 53.53%,45.66% 50.65%,45.09% 45.96%,45.53% 41.38%,47.25% 37.84%,49.61% 36.20%,51.20% 35.24%,52.41% 34.51%,53.50% 33.89%,54.62% 33.26%,55.95% 32.51%,57.83% 31.45%,61.25% 29.51%,64.60% 31.06%,65.80% 36.02%)", duration: 0.1, ease: "none"}, 0.8);
+tl.to("#mk-hook", {clipPath: "polygon(65.95% 39.94%,63.08% 43.59%,61.06% 45.70%,59.55% 47.22%,58.18% 48.28%,56.82% 48.86%,55.49% 49.43%,53.97% 50.08%,51.94% 50.95%,48.81% 51.91%,46.13% 49.62%,45.22% 44.87%,45.46% 39.94%,47.30% 36.01%,50.16% 34.43%,51.96% 33.63%,53.28% 33.09%,54.40% 32.66%,55.49% 32.25%,56.71% 31.79%,58.31% 31.18%,60.94% 30.19%,64.77% 30.35%,66.62% 34.60%)", duration: 0.1, ease: "none"}, 0.9);
+tl.to("#mk-hook", {clipPath: "polygon(66.77% 40.08%,63.28% 43.80%,61.10% 45.84%,59.52% 47.22%,58.05% 47.89%,56.78% 48.42%,55.53% 48.95%,54.11% 49.56%,52.22% 50.36%,49.15% 51.51%,46.19% 49.74%,45.05% 45.11%,45.03% 40.08%,46.69% 35.84%,49.85% 34.21%,51.85% 33.49%,53.25% 32.99%,54.41% 32.58%,55.53% 32.18%,56.78% 31.73%,58.41% 31.15%,61.04% 30.21%,65.45% 29.82%,67.60% 34.29%)", duration: 0.1, ease: "none"}, 1.0);
+tl.to("#mk-hook", {clipPath: "polygon(67.43% 40.51%,63.54% 43.80%,61.50% 45.51%,60.10% 46.65%,58.84% 47.25%,57.75% 47.77%,56.67% 48.28%,55.42% 48.87%,53.71% 49.68%,50.77% 51.06%,46.89% 50.62%,45.28% 45.97%,45.13% 40.51%,47.26% 35.99%,50.73% 34.37%,52.78% 33.55%,54.24% 32.97%,55.47% 32.49%,56.67% 32.01%,58.02% 31.47%,59.81% 30.76%,62.76% 29.59%,67.09% 29.73%,68.88% 34.65%)", duration: 0.1, ease: "none"}, 1.1);
+tl.to("#mk-hook", {clipPath: "polygon(69.14% 40.58%,65.22% 44.59%,62.97% 46.89%,61.27% 48.48%,59.67% 49.28%,58.23% 49.70%,56.86% 50.11%,55.37% 50.55%,53.47% 51.11%,50.49% 51.99%,46.68% 51.10%,45.06% 46.24%,44.76% 40.58%,46.85% 35.78%,50.53% 34.03%,52.75% 33.21%,54.30% 32.63%,55.60% 32.15%,56.86% 31.68%,58.27% 31.15%,60.12% 30.46%,63.14% 29.34%,68.21% 28.85%,70.49% 34.04%)", duration: 0.1, ease: "none"}, 1.2);
+tl.to("#mk-hook", {clipPath: "polygon(71.74% 41.02%,67.86% 45.90%,65.30% 48.87%,63.31% 51.05%,61.31% 52.19%,59.40% 52.32%,57.71% 52.43%,55.98% 52.55%,53.95% 52.68%,51.09% 52.87%,46.99% 52.10%,44.74% 47.24%,43.96% 41.02%,45.83% 35.32%,50.19% 33.25%,52.93% 32.46%,54.77% 31.92%,56.28% 31.48%,57.71% 31.06%,59.27% 30.61%,61.25% 30.03%,64.35% 29.12%,69.94% 28.37%,72.80% 33.78%)", duration: 0.1, ease: "none"}, 1.3);
+tl.to("#mk-hook", {clipPath: "polygon(72.51% 41.56%,69.24% 46.30%,66.99% 49.44%,65.18% 51.96%,63.39% 54.03%,61.35% 54.76%,59.37% 54.52%,57.49% 54.19%,55.42% 53.82%,52.79% 53.35%,48.88% 52.41%,46.33% 47.82%,45.56% 41.56%,46.89% 35.57%,51.26% 33.17%,54.29% 32.46%,56.29% 31.98%,57.88% 31.60%,59.37% 31.25%,60.97% 30.87%,62.97% 30.40%,66.01% 29.68%,71.11% 29.42%,73.66% 34.70%)", duration: 0.1, ease: "none"}, 1.4);
+tl.to("#mk-hook", {clipPath: "polygon(74.73% 42.21%,71.26% 47.34%,68.86% 50.77%,66.91% 53.55%,64.94% 55.73%,62.69% 56.32%,60.58% 55.90%,58.61% 55.39%,56.51% 54.85%,53.90% 54.18%,49.98% 53.18%,46.65% 48.90%,45.71% 42.21%,46.43% 35.42%,50.67% 31.97%,54.49% 31.31%,56.93% 30.89%,58.84% 30.56%,60.58% 30.25%,62.42% 29.93%,64.67% 29.55%,67.98% 28.97%,73.33% 29.03%,76.02% 34.80%)", duration: 0.1, ease: "none"}, 1.5);
+tl.to("#mk-hook", {clipPath: "polygon(77.39% 40.53%,73.92% 46.20%,71.28% 50.03%,69.14% 53.15%,66.99% 55.73%,64.49% 56.58%,62.09% 55.99%,59.88% 55.29%,57.57% 54.55%,54.76% 53.65%,50.66% 52.34%,47.43% 47.56%,46.61% 40.53%,47.15% 33.36%,51.41% 29.48%,55.70% 29.08%,58.32% 28.83%,60.31% 28.65%,62.09% 28.48%,63.92% 28.31%,66.09% 28.10%,69.19% 27.81%,74.70% 27.49%,78.01% 32.88%)", duration: 0.1, ease: "none"}, 1.6);
+tl.to("#mk-hook", {clipPath: "polygon(80.92% 40.10%,77.06% 46.57%,74.09% 50.97%,71.66% 54.57%,69.04% 57.03%,66.10% 56.90%,63.58% 56.23%,61.27% 55.60%,58.80% 54.93%,55.76% 54.11%,51.23% 52.88%,47.12% 48.00%,45.51% 40.10%,45.71% 31.52%,50.33% 26.39%,55.73% 26.04%,58.98% 25.83%,61.43% 25.68%,63.58% 25.54%,65.78% 25.40%,68.38% 25.23%,72.02% 24.99%,78.09% 25.10%,81.66% 31.43%)", duration: 0.1, ease: "none"}, 1.7);
+tl.to("#mk-hook", {clipPath: "polygon(83.18% 38.79%,79.31% 45.97%,76.16% 51.01%,73.50% 55.18%,70.28% 57.16%,67.06% 56.90%,64.35% 56.40%,61.79% 55.92%,59.00% 55.41%,55.44% 54.75%,50.16% 53.47%,46.39% 47.41%,44.70% 38.79%,45.56% 29.78%,51.18% 25.17%,56.51% 24.74%,59.74% 24.48%,62.18% 24.29%,64.35% 24.12%,66.58% 23.94%,69.21% 23.73%,72.93% 23.43%,79.38% 23.25%,83.44% 29.63%)", duration: 0.1, ease: "none"}, 1.8);
+tl.to("#mk-hook", {clipPath: "polygon(84.22% 39.18%,80.22% 46.72%,76.95% 52.04%,73.98% 56.13%,70.42% 57.49%,67.21% 57.22%,64.52% 56.91%,61.91% 56.61%,59.00% 56.28%,55.22% 55.84%,49.51% 54.70%,45.59% 48.26%,43.62% 39.18%,44.76% 29.70%,50.90% 25.10%,56.37% 24.60%,59.72% 24.29%,62.25% 24.06%,64.52% 23.85%,66.84% 23.63%,69.61% 23.38%,73.54% 23.01%,80.24% 22.92%,84.42% 29.63%)", duration: 0.1, ease: "none"}, 1.9);
+tl.set("#w-produk", {x: -778.4}, 2.05);
+tl.to("#w-produk", {x: -696.0, duration: 2.9, ease: "sine.inOut"}, 2.05);
+tl.fromTo("#w-produk", {scale: 1.06}, {scale: 1, duration: 0.35, ease: "power2.out", immediateRender: false}, 2.05);
+tl.set("#w-chill", {x: -572.4}, 4.95);
+tl.to("#w-chill", {x: -531.2, duration: 3.2, ease: "sine.inOut"}, 4.95);
+tl.set("#mk-chill", {clipPath: "polygon(70.37% 54.87%,69.56% 60.01%,68.02% 64.35%,65.05% 65.96%,62.54% 66.30%,60.60% 66.56%,58.85% 66.79%,57.03% 67.04%,54.83% 67.33%,51.71% 67.65%,48.51% 65.55%,46.41% 60.84%,45.41% 54.87%,47.38% 49.36%,51.13% 46.88%,53.63% 45.51%,55.50% 44.48%,57.16% 43.57%,58.85% 42.64%,60.84% 41.55%,63.64% 40.01%,67.95% 38.56%,70.98% 42.32%,71.28% 48.90%)"}, 4.95);
+tl.to("#mk-chill", {clipPath: "polygon(69.50% 53.57%,68.55% 58.65%,67.10% 63.00%,64.26% 64.82%,61.74% 65.24%,59.77% 65.56%,57.98% 65.86%,56.09% 66.17%,53.79% 66.55%,50.58% 66.82%,47.89% 64.01%,45.72% 59.46%,45.36% 53.57%,47.84% 48.71%,51.18% 46.54%,53.32% 45.24%,54.97% 44.24%,56.45% 43.34%,57.98% 42.42%,59.81% 41.30%,62.45% 39.71%,66.80% 37.77%,70.07% 41.07%,70.56% 47.53%)", duration: 0.1, ease: "none"}, 4.95);
+tl.to("#mk-chill", {clipPath: "polygon(67.54% 52.61%,66.75% 57.38%,65.36% 61.44%,62.55% 62.87%,60.16% 62.99%,58.38% 63.08%,56.81% 63.16%,55.22% 63.24%,53.36% 63.33%,50.76% 63.44%,47.66% 62.07%,45.45% 58.06%,44.28% 52.61%,45.83% 47.34%,49.49% 45.03%,51.95% 43.89%,53.74% 43.06%,55.28% 42.34%,56.81% 41.63%,58.58% 40.81%,60.97% 39.70%,64.72% 38.45%,67.73% 41.32%,68.39% 47.05%)", duration: 0.1, ease: "none"}, 5.05);
+tl.to("#mk-chill", {clipPath: "polygon(67.08% 51.58%,66.01% 56.27%,64.60% 60.21%,61.95% 61.79%,59.56% 61.87%,57.80% 61.93%,56.25% 61.98%,54.68% 62.04%,52.85% 62.10%,50.33% 62.18%,47.24% 60.90%,45.01% 56.97%,43.60% 51.58%,44.99% 46.18%,48.68% 43.75%,51.31% 42.73%,53.16% 42.01%,54.72% 41.40%,56.25% 40.81%,57.96% 40.15%,60.22% 39.27%,63.80% 38.06%,67.12% 40.33%,68.15% 45.87%)", duration: 0.1, ease: "none"}, 5.15);
+tl.to("#mk-chill", {clipPath: "polygon(66.37% 50.49%,65.06% 54.94%,63.70% 58.69%,61.46% 60.67%,59.11% 60.84%,57.34% 60.97%,55.77% 61.08%,54.17% 61.19%,52.27% 61.33%,49.65% 61.45%,47.07% 59.48%,45.20% 55.56%,44.18% 50.49%,45.65% 45.63%,49.11% 43.60%,51.41% 42.67%,53.04% 42.02%,54.42% 41.46%,55.77% 40.92%,57.29% 40.31%,59.31% 39.49%,62.66% 38.15%,66.31% 39.58%,67.59% 44.81%)", duration: 0.1, ease: "none"}, 5.25);
+tl.to("#mk-chill", {clipPath: "polygon(66.28% 51.24%,64.80% 55.25%,63.45% 58.49%,61.52% 60.34%,59.54% 60.86%,57.94% 61.28%,56.43% 61.68%,54.81% 62.11%,52.76% 62.65%,49.78% 63.16%,47.12% 60.87%,45.35% 56.56%,44.55% 51.24%,46.37% 46.41%,49.69% 44.26%,51.87% 43.06%,53.51% 42.16%,54.96% 41.37%,56.43% 40.56%,58.17% 39.61%,60.61% 38.28%,64.65% 36.52%,67.80% 39.48%,68.21% 45.58%)", duration: 0.1, ease: "none"}, 5.35);
+tl.to("#mk-chill", {clipPath: "polygon(65.39% 51.14%,63.95% 54.93%,62.62% 57.92%,60.66% 59.37%,58.94% 60.06%,57.49% 60.63%,56.07% 61.19%,54.47% 61.83%,52.36% 62.67%,49.23% 63.40%,46.74% 60.80%,45.05% 56.43%,44.69% 51.14%,46.92% 46.75%,49.89% 44.75%,51.81% 43.52%,53.31% 42.56%,54.66% 41.70%,56.07% 40.79%,57.78% 39.70%,60.27% 38.11%,64.42% 36.19%,67.34% 39.50%,67.48% 45.67%)", duration: 0.1, ease: "none"}, 5.45);
+tl.to("#mk-chill", {clipPath: "polygon(64.25% 51.06%,62.91% 54.82%,61.30% 57.50%,59.39% 58.79%,57.82% 59.59%,56.45% 60.29%,55.07% 61.00%,53.46% 61.82%,51.23% 62.96%,47.90% 63.90%,45.46% 61.00%,43.83% 56.46%,43.86% 51.06%,46.69% 47.04%,49.28% 45.07%,51.00% 43.77%,52.38% 42.72%,53.68% 41.74%,55.07% 40.69%,56.82% 39.36%,59.50% 37.33%,63.81% 35.41%,66.40% 39.35%,66.11% 45.77%)", duration: 0.1, ease: "none"}, 5.55);
+tl.to("#mk-chill", {clipPath: "polygon(64.13% 49.04%,62.80% 52.59%,61.60% 55.46%,59.92% 57.15%,58.21% 57.78%,56.78% 58.30%,55.39% 58.81%,53.84% 59.38%,51.81% 60.13%,48.98% 60.52%,46.90% 57.82%,45.78% 53.65%,45.76% 49.04%,47.76% 45.38%,50.15% 43.62%,51.74% 42.50%,53.00% 41.62%,54.16% 40.80%,55.39% 39.94%,56.91% 38.87%,59.18% 37.28%,62.91% 35.56%,65.50% 38.58%,65.82% 44.03%)", duration: 0.1, ease: "none"}, 5.65);
+tl.to("#mk-chill", {clipPath: "polygon(63.88% 48.72%,62.62% 52.19%,61.50% 55.04%,60.03% 57.02%,58.27% 57.66%,56.77% 57.91%,55.39% 58.13%,53.95% 58.36%,52.19% 58.65%,49.71% 58.90%,47.31% 57.08%,46.13% 53.17%,45.71% 48.72%,46.87% 44.63%,49.41% 42.54%,51.31% 41.42%,52.76% 40.56%,54.06% 39.80%,55.39% 39.02%,56.99% 38.08%,59.26% 36.74%,62.73% 35.59%,65.11% 38.68%,65.42% 43.91%)", duration: 0.1, ease: "none"}, 5.75);
+tl.to("#mk-chill", {clipPath: "polygon(64.23% 48.12%,62.79% 51.44%,61.63% 54.09%,60.43% 56.30%,58.82% 57.28%,57.25% 57.33%,55.87% 57.37%,54.48% 57.41%,52.86% 57.46%,50.63% 57.50%,48.34% 55.90%,47.20% 52.28%,46.61% 48.12%,47.43% 44.07%,49.52% 41.56%,51.65% 40.57%,53.20% 39.84%,54.54% 39.22%,55.87% 38.60%,57.40% 37.88%,59.48% 36.91%,62.63% 36.02%,65.07% 38.61%,65.72% 43.40%)", duration: 0.1, ease: "none"}, 5.85);
+tl.to("#mk-chill", {clipPath: "polygon(63.64% 48.94%,62.20% 52.37%,61.01% 55.11%,59.56% 57.02%,57.86% 57.68%,56.39% 57.96%,55.04% 58.23%,53.61% 58.51%,51.84% 58.86%,49.33% 59.16%,46.94% 57.31%,45.68% 53.43%,45.13% 48.94%,46.29% 44.73%,48.91% 42.60%,50.90% 41.53%,52.40% 40.73%,53.71% 40.02%,55.04% 39.31%,56.61% 38.47%,58.79% 37.30%,62.23% 36.06%,64.84% 38.81%,65.35% 43.99%)", duration: 0.1, ease: "none"}, 5.95);
+tl.to("#mk-chill", {clipPath: "polygon(63.76% 48.41%,62.17% 51.89%,60.93% 54.61%,59.51% 56.61%,57.85% 57.44%,56.35% 57.84%,54.94% 58.21%,53.41% 58.62%,51.48% 59.13%,48.78% 59.45%,46.66% 56.97%,45.51% 52.94%,45.32% 48.41%,46.88% 44.55%,49.49% 42.78%,51.24% 41.80%,52.57% 41.07%,53.74% 40.41%,54.94% 39.75%,56.35% 38.96%,58.34% 37.86%,61.62% 36.44%,64.40% 38.63%,65.28% 43.45%)", duration: 0.1, ease: "none"}, 6.05);
+tl.to("#mk-chill", {clipPath: "polygon(63.83% 48.58%,62.21% 52.22%,60.93% 55.11%,59.32% 57.01%,57.51% 57.58%,56.01% 57.93%,54.61% 58.26%,53.11% 58.62%,51.23% 59.06%,48.56% 59.41%,46.25% 57.22%,44.85% 53.26%,44.53% 48.58%,46.15% 44.52%,48.97% 42.75%,50.84% 41.82%,52.21% 41.14%,53.41% 40.55%,54.61% 39.96%,56.00% 39.27%,57.92% 38.32%,61.15% 36.87%,64.18% 38.68%,65.28% 43.46%)", duration: 0.1, ease: "none"}, 6.15);
+tl.to("#mk-chill", {clipPath: "polygon(63.81% 49.26%,62.23% 52.91%,60.95% 55.80%,59.29% 57.63%,57.47% 58.11%,55.99% 58.45%,54.62% 58.77%,53.14% 59.11%,51.31% 59.53%,48.72% 59.82%,46.53% 57.62%,45.11% 53.82%,44.61% 49.26%,45.90% 45.07%,48.73% 43.17%,50.69% 42.23%,52.13% 41.53%,53.37% 40.93%,54.62% 40.33%,56.06% 39.64%,58.02% 38.69%,61.30% 37.29%,64.31% 39.24%,65.32% 44.12%)", duration: 0.1, ease: "none"}, 6.25);
+tl.to("#mk-chill", {clipPath: "polygon(63.71% 50.16%,62.21% 53.65%,61.00% 56.42%,59.36% 58.07%,57.64% 58.51%,56.25% 58.85%,54.95% 59.18%,53.55% 59.52%,51.79% 59.96%,49.27% 60.33%,46.96% 58.42%,45.42% 54.74%,44.65% 50.16%,45.86% 45.80%,48.70% 43.70%,50.78% 42.70%,52.31% 41.96%,53.63% 41.32%,54.95% 40.67%,56.48% 39.93%,58.57% 38.92%,61.88% 37.74%,64.60% 40.18%,65.31% 45.19%)", duration: 0.1, ease: "none"}, 6.35);
+tl.to("#mk-chill", {clipPath: "polygon(63.85% 50.31%,62.49% 53.72%,61.33% 56.46%,59.89% 58.38%,58.19% 59.03%,56.73% 59.30%,55.38% 59.54%,53.96% 59.80%,52.22% 60.12%,49.79% 60.33%,47.65% 58.31%,46.28% 54.68%,45.54% 50.31%,46.59% 46.09%,49.10% 43.81%,51.18% 42.78%,52.71% 42.01%,54.04% 41.35%,55.38% 40.68%,56.94% 39.91%,59.08% 38.84%,62.34% 37.85%,64.80% 40.58%,65.35% 45.53%)", duration: 0.1, ease: "none"}, 6.45);
+tl.to("#mk-chill", {clipPath: "polygon(63.94% 50.44%,62.60% 53.94%,61.45% 56.80%,59.98% 58.82%,58.20% 59.44%,56.67% 59.62%,55.30% 59.77%,53.88% 59.94%,52.17% 60.13%,49.80% 60.28%,47.56% 58.44%,46.17% 54.82%,45.31% 50.44%,46.33% 46.14%,48.85% 43.77%,51.01% 42.76%,52.58% 42.02%,53.94% 41.38%,55.30% 40.74%,56.86% 40.01%,58.98% 39.01%,62.22% 38.04%,64.74% 40.67%,65.36% 45.61%)", duration: 0.1, ease: "none"}, 6.55);
+tl.to("#mk-chill", {clipPath: "polygon(63.99% 50.46%,62.66% 54.07%,61.50% 57.06%,60.02% 59.24%,58.13% 59.82%,56.52% 59.85%,55.12% 59.88%,53.70% 59.90%,52.06% 59.93%,49.81% 59.96%,47.39% 58.45%,46.00% 54.83%,45.10% 50.46%,45.91% 46.04%,48.34% 43.45%,50.68% 42.51%,52.34% 41.84%,53.74% 41.28%,55.12% 40.73%,56.66% 40.11%,58.72% 39.28%,61.86% 38.39%,64.52% 40.73%,65.30% 45.57%)", duration: 0.1, ease: "none"}, 6.65);
+tl.to("#mk-chill", {clipPath: "polygon(63.82% 50.76%,62.47% 54.46%,61.27% 57.49%,59.68% 59.55%,57.72% 59.92%,56.14% 59.96%,54.77% 60.01%,53.38% 60.05%,51.76% 60.10%,49.52% 60.15%,46.96% 58.84%,45.51% 55.20%,44.55% 50.76%,45.40% 46.27%,47.96% 43.72%,50.34% 42.82%,52.00% 42.19%,53.41% 41.66%,54.77% 41.15%,56.29% 40.57%,58.30% 39.81%,61.39% 38.90%,64.17% 41.04%,65.08% 45.81%)", duration: 0.1, ease: "none"}, 6.75);
+tl.to("#mk-chill", {clipPath: "polygon(63.83% 50.26%,62.36% 54.11%,61.09% 57.23%,59.42% 59.34%,57.38% 59.64%,55.76% 59.70%,54.35% 59.75%,52.92% 59.80%,51.26% 59.86%,48.97% 59.91%,46.59% 58.28%,45.20% 54.65%,44.35% 50.26%,45.36% 45.94%,47.92% 43.61%,50.20% 42.83%,51.78% 42.28%,53.09% 41.83%,54.35% 41.40%,55.75% 40.91%,57.57% 40.29%,60.47% 39.31%,63.56% 40.74%,64.80% 45.25%)", duration: 0.1, ease: "none"}, 6.85);
+tl.to("#mk-chill", {clipPath: "polygon(63.25% 50.72%,61.72% 54.33%,60.47% 57.21%,58.83% 59.03%,56.95% 59.30%,55.49% 59.43%,54.18% 59.55%,52.84% 59.68%,51.25% 59.82%,49.00% 59.99%,46.40% 58.77%,44.91% 55.17%,43.96% 50.72%,44.92% 46.27%,47.55% 43.85%,49.87% 42.99%,51.50% 42.39%,52.86% 41.89%,54.18% 41.40%,55.66% 40.85%,57.59% 40.14%,60.61% 39.20%,63.49% 41.09%,64.56% 45.74%)", duration: 0.1, ease: "none"}, 6.95);
+tl.to("#mk-chill", {clipPath: "polygon(63.11% 50.50%,61.44% 54.14%,60.14% 56.99%,58.53% 58.86%,56.67% 59.21%,55.19% 59.34%,53.86% 59.46%,52.50% 59.59%,50.88% 59.74%,48.60% 59.92%,45.91% 58.72%,44.33% 55.07%,43.35% 50.50%,44.47% 45.99%,47.34% 43.76%,49.65% 42.95%,51.25% 42.39%,52.58% 41.92%,53.86% 41.48%,55.29% 40.98%,57.14% 40.33%,60.07% 39.38%,63.09% 40.95%,64.30% 45.49%)", duration: 0.1, ease: "none"}, 7.05);
+tl.to("#mk-chill", {clipPath: "polygon(62.97% 50.39%,61.15% 54.16%,59.73% 57.06%,58.09% 59.01%,56.20% 59.46%,54.67% 59.66%,53.28% 59.84%,51.84% 60.03%,50.10% 60.25%,47.65% 60.47%,45.18% 58.76%,43.61% 55.03%,42.93% 50.39%,44.21% 46.03%,47.27% 44.17%,49.37% 43.38%,50.84% 42.83%,52.08% 42.36%,53.28% 41.91%,54.62% 41.40%,56.39% 40.73%,59.28% 39.65%,62.64% 40.71%,64.00% 45.24%)", duration: 0.1, ease: "none"}, 7.15);
+tl.to("#mk-chill", {clipPath: "polygon(62.31% 51.27%,60.47% 54.62%,59.11% 57.08%,57.67% 58.77%,56.12% 59.45%,54.75% 59.76%,53.48% 60.04%,52.13% 60.35%,50.43% 60.73%,48.00% 61.09%,45.58% 59.44%,44.23% 55.71%,43.61% 51.27%,44.73% 47.07%,47.37% 44.94%,49.45% 44.05%,50.95% 43.40%,52.23% 42.85%,53.48% 42.31%,54.92% 41.70%,56.84% 40.87%,59.86% 39.85%,62.61% 41.83%,63.64% 46.39%)", duration: 0.1, ease: "none"}, 7.25);
+tl.to("#mk-chill", {clipPath: "polygon(61.70% 50.88%,60.03% 54.17%,58.76% 56.66%,57.52% 58.68%,56.02% 59.73%,54.55% 60.12%,53.16% 60.49%,51.67% 60.88%,49.78% 61.38%,47.25% 61.47%,45.33% 58.98%,44.37% 55.10%,44.10% 50.88%,45.24% 47.08%,47.64% 45.17%,49.45% 44.22%,50.79% 43.52%,51.97% 42.90%,53.16% 42.28%,54.56% 41.55%,56.50% 40.53%,59.56% 39.43%,62.11% 41.63%,63.02% 46.15%)", duration: 0.1, ease: "none"}, 7.35);
+tl.to("#mk-chill", {clipPath: "polygon(61.27% 50.68%,59.61% 54.02%,58.34% 56.57%,57.17% 58.78%,55.64% 59.96%,54.08% 60.27%,52.65% 60.54%,51.13% 60.84%,49.26% 61.20%,46.72% 61.30%,44.76% 58.84%,43.82% 54.92%,43.52% 50.68%,44.64% 46.84%,47.05% 44.89%,48.89% 43.94%,50.25% 43.24%,51.45% 42.63%,52.65% 42.02%,54.05% 41.30%,55.99% 40.31%,59.07% 39.18%,61.68% 41.34%,62.61% 45.90%)", duration: 0.1, ease: "none"}, 7.45);
+tl.to("#mk-chill", {clipPath: "polygon(60.50% 51.10%,59.10% 54.46%,57.97% 57.17%,56.70% 59.35%,55.05% 60.26%,53.49% 60.41%,52.10% 60.55%,50.66% 60.69%,48.96% 60.85%,46.59% 60.97%,44.37% 59.09%,43.16% 55.39%,42.52% 51.10%,43.51% 46.97%,45.85% 44.63%,47.90% 43.57%,49.42% 42.78%,50.75% 42.09%,52.10% 41.40%,53.67% 40.58%,55.85% 39.45%,59.18% 38.42%,61.62% 41.25%,62.11% 46.30%)", duration: 0.1, ease: "none"}, 7.55);
+tl.to("#mk-chill", {clipPath: "polygon(60.48% 50.82%,59.09% 54.23%,57.95% 56.99%,56.65% 59.19%,54.96% 60.07%,53.38% 60.19%,51.98% 60.29%,50.55% 60.39%,48.85% 60.52%,46.51% 60.62%,44.18% 58.88%,42.92% 55.16%,42.29% 50.82%,43.33% 46.67%,45.75% 44.38%,47.79% 43.31%,49.30% 42.52%,50.63% 41.82%,51.98% 41.11%,53.55% 40.29%,55.74% 39.14%,59.11% 38.04%,61.62% 40.85%,62.10% 45.96%)", duration: 0.1, ease: "none"}, 7.65);
+tl.to("#mk-chill", {clipPath: "polygon(60.53% 49.97%,59.08% 53.36%,57.92% 56.07%,56.70% 58.36%,55.07% 59.42%,53.47% 59.65%,52.02% 59.85%,50.51% 60.06%,48.68% 60.32%,46.18% 60.43%,44.22% 58.04%,43.23% 54.19%,42.95% 49.97%,44.09% 46.16%,46.45% 44.21%,48.22% 43.17%,49.57% 42.37%,50.78% 41.67%,52.02% 40.94%,53.50% 40.07%,55.61% 38.83%,58.97% 37.53%,61.52% 40.15%,62.13% 45.12%)", duration: 0.1, ease: "none"}, 7.75);
+tl.to("#mk-chill", {clipPath: "polygon(57.16% 48.71%,56.32% 51.89%,55.49% 54.71%,54.25% 56.88%,52.64% 57.86%,51.09% 58.10%,49.69% 58.32%,48.21% 58.55%,46.43% 58.82%,44.30% 58.36%,42.67% 55.96%,41.97% 52.41%,41.81% 48.71%,42.78% 45.39%,44.63% 43.48%,46.13% 42.34%,47.34% 41.43%,48.47% 40.57%,49.69% 39.66%,51.21% 38.50%,53.54% 36.74%,56.16% 37.11%,57.96% 40.15%,58.08% 44.68%)", duration: 0.1, ease: "none"}, 7.85);
+tl.to("#mk-chill", {clipPath: "polygon(56.72% 48.37%,54.39% 51.19%,52.93% 52.93%,51.81% 54.27%,50.73% 55.24%,49.65% 55.93%,48.52% 56.41%,47.24% 56.95%,45.52% 57.67%,43.12% 58.03%,41.21% 55.93%,40.30% 52.32%,40.13% 48.37%,41.14% 44.83%,43.19% 42.86%,44.90% 41.89%,46.19% 41.16%,47.34% 40.51%,48.52% 39.84%,49.91% 39.06%,51.88% 37.95%,54.88% 36.97%,57.21% 39.38%,58.01% 43.82%)", duration: 0.1, ease: "none"}, 7.95);
+tl.to("#mk-chill", {clipPath: "polygon(57.26% 47.93%,54.90% 51.08%,53.26% 53.02%,51.95% 54.41%,50.72% 55.33%,49.52% 55.80%,48.34% 56.26%,47.02% 56.77%,45.27% 57.46%,42.81% 57.83%,40.84% 55.69%,39.57% 52.14%,39.35% 47.93%,40.53% 44.18%,42.99% 42.40%,44.78% 41.55%,46.08% 40.93%,47.21% 40.39%,48.34% 39.85%,49.64% 39.23%,51.42% 38.38%,54.31% 37.23%,57.09% 38.88%,58.23% 43.18%)", duration: 0.1, ease: "none"}, 8.05);
+tl.fromTo("#w-chill", {scale: 1.06}, {scale: 1, duration: 0.35, ease: "power2.out", immediateRender: false}, 4.95);
+tl.set("#w-float", {x: -819.6}, 8.15);
+tl.to("#w-float", {x: -737.2, duration: 2.4, ease: "sine.inOut"}, 8.15);
+tl.set("#mk-float", {clipPath: "polygon(108.39% 67.62%,113.79% 83.58%,110.55% 98.65%,101.23% 104.66%,90.01% 96.99%,84.28% 92.57%,80.55% 89.69%,77.59% 87.41%,74.85% 85.29%,71.94% 83.05%,68.33% 80.26%,62.91% 76.09%,55.17% 67.62%,50.23% 53.08%,51.99% 38.10%,59.24% 29.47%,69.96% 34.77%,76.46% 40.33%,80.55% 43.82%,83.70% 46.51%,86.56% 48.96%,89.55% 51.50%,93.15% 54.59%,98.39% 59.06%)"}, 8.15);
+tl.to("#mk-float", {clipPath: "polygon(108.51% 66.04%,114.63% 83.07%,111.09% 99.07%,100.86% 104.91%,88.67% 95.55%,82.88% 90.88%,79.16% 87.89%,76.24% 85.54%,73.57% 83.38%,70.75% 81.11%,67.29% 78.32%,62.17% 74.20%,54.54% 66.04%,49.28% 51.70%,50.28% 36.18%,57.06% 26.46%,67.38% 29.50%,74.66% 35.96%,79.16% 39.96%,82.61% 43.02%,85.70% 45.77%,88.89% 48.61%,92.73% 52.02%,98.22% 56.90%)", duration: 0.1, ease: "none"}, 8.15);
+tl.to("#mk-float", {clipPath: "polygon(107.57% 63.44%,115.32% 81.39%,112.00% 98.69%,101.20% 105.17%,87.92% 94.51%,81.78% 89.37%,77.90% 86.12%,74.89% 83.59%,72.15% 81.30%,69.28% 78.89%,65.79% 75.97%,60.69% 71.70%,53.39% 63.44%,48.17% 49.17%,48.91% 33.46%,55.53% 23.38%,65.42% 24.70%,73.16% 31.73%,77.90% 36.10%,81.50% 39.41%,84.70% 42.36%,87.98% 45.39%,91.88% 48.98%,97.41% 54.08%)", duration: 0.1, ease: "none"}, 8.25);
+tl.to("#mk-float", {clipPath: "polygon(108.07% 62.10%,115.98% 79.48%,113.51% 96.98%,103.96% 105.42%,90.94% 96.74%,84.06% 90.76%,79.78% 87.04%,76.47% 84.17%,73.50% 81.59%,70.40% 78.90%,66.67% 75.66%,61.28% 70.98%,52.85% 62.10%,47.03% 46.39%,48.14% 29.39%,55.64% 18.88%,67.23% 23.19%,75.07% 30.66%,79.78% 35.14%,83.31% 38.51%,86.42% 41.48%,89.60% 44.51%,93.34% 48.07%,98.59% 53.07%)", duration: 0.1, ease: "none"}, 8.35);
+tl.to("#mk-float", {clipPath: "polygon(107.68% 61.55%,113.72% 79.04%,109.97% 95.36%,99.37% 101.13%,86.95% 91.58%,81.06% 86.91%,77.27% 83.90%,74.28% 81.53%,71.53% 79.35%,68.62% 77.04%,65.03% 74.20%,59.70% 69.98%,51.89% 61.55%,46.55% 46.81%,47.69% 30.96%,54.67% 21.08%,65.31% 24.44%,72.68% 30.90%,77.27% 34.91%,80.79% 38.00%,83.96% 40.78%,87.26% 43.66%,91.21% 47.13%,96.92% 52.12%)", duration: 0.1, ease: "none"}, 8.45);
+tl.to("#mk-float", {clipPath: "polygon(107.69% 62.19%,111.03% 78.08%,107.08% 92.33%,97.29% 96.87%,86.75% 89.55%,81.46% 85.78%,77.93% 83.26%,75.09% 81.23%,72.41% 79.32%,69.52% 77.26%,65.87% 74.66%,60.27% 70.67%,51.49% 62.19%,46.01% 46.87%,47.85% 31.08%,55.78% 22.51%,67.01% 28.32%,73.66% 33.59%,77.93% 36.99%,81.30% 39.67%,84.40% 42.13%,87.68% 44.74%,91.71% 47.94%,97.70% 52.70%)", duration: 0.1, ease: "none"}, 8.55);
+tl.to("#mk-float", {clipPath: "polygon(105.15% 59.21%,108.40% 74.98%,104.28% 88.91%,93.78% 91.85%,84.12% 85.78%,79.05% 82.59%,75.56% 80.39%,72.66% 78.57%,69.88% 76.83%,66.80% 74.89%,62.82% 72.39%,56.46% 68.38%,49.13% 59.21%,45.16% 44.63%,48.14% 30.86%,56.17% 24.49%,66.05% 29.71%,71.75% 33.75%,75.56% 36.46%,78.63% 38.64%,81.53% 40.69%,84.66% 42.91%,88.61% 45.71%,94.70% 50.03%)", duration: 0.1, ease: "none"}, 8.65);
+tl.to("#mk-float", {clipPath: "polygon(103.60% 59.25%,106.26% 74.62%,101.82% 87.77%,91.23% 89.68%,82.39% 84.53%,77.61% 81.74%,74.24% 79.78%,71.42% 78.13%,68.67% 76.53%,65.60% 74.74%,61.55% 72.38%,55.07% 68.46%,48.02% 59.25%,44.45% 44.96%,47.70% 31.80%,55.82% 26.25%,65.22% 31.26%,70.59% 34.81%,74.24% 37.23%,77.24% 39.22%,80.09% 41.11%,83.22% 43.18%,87.22% 45.83%,93.52% 50.00%)", duration: 0.1, ease: "none"}, 8.75);
+tl.to("#mk-float", {clipPath: "polygon(102.05% 59.30%,104.13% 74.27%,99.36% 86.63%,88.76% 87.64%,80.67% 83.32%,76.16% 80.91%,72.93% 79.18%,70.18% 77.70%,67.47% 76.25%,64.39% 74.61%,60.26% 72.40%,53.66% 68.55%,46.90% 59.30%,43.90% 45.37%,47.25% 32.74%,55.46% 28.01%,64.38% 32.75%,69.42% 35.85%,72.93% 38.01%,75.85% 39.80%,78.66% 41.52%,81.79% 43.44%,85.85% 45.94%,92.40% 49.96%)", duration: 0.1, ease: "none"}, 8.85);
+tl.to("#mk-float", {clipPath: "polygon(100.98% 60.37%,101.88% 74.93%,96.33% 86.00%,85.46% 85.30%,78.49% 81.92%,74.47% 79.97%,71.54% 78.55%,69.01% 77.32%,66.47% 76.09%,63.55% 74.68%,59.57% 72.75%,52.99% 69.28%,46.23% 60.37%,43.22% 46.78%,46.46% 34.43%,54.44% 29.75%,63.01% 33.90%,68.00% 36.71%,71.54% 38.71%,74.53% 40.39%,77.45% 42.04%,80.74% 43.89%,85.10% 46.35%,92.31% 50.41%)", duration: 0.1, ease: "none"}, 8.95);
+tl.to("#mk-float", {clipPath: "polygon(99.10% 57.86%,100.33% 72.12%,95.17% 83.24%,84.78% 83.19%,77.75% 79.93%,73.65% 78.03%,70.64% 76.63%,68.01% 75.41%,65.37% 74.19%,62.31% 72.77%,58.11% 70.82%,51.45% 67.07%,45.17% 57.86%,43.01% 44.60%,46.46% 32.87%,54.69% 29.31%,62.80% 33.55%,67.37% 36.03%,70.64% 37.80%,73.41% 39.31%,76.14% 40.79%,79.24% 42.47%,83.36% 44.70%,90.26% 48.45%)", duration: 0.1, ease: "none"}, 9.05);
+tl.to("#mk-float", {clipPath: "polygon(97.69% 56.39%,98.66% 70.31%,93.43% 80.98%,83.22% 80.67%,76.53% 77.72%,72.59% 75.98%,69.66% 74.68%,67.09% 73.55%,64.50% 72.40%,61.47% 71.06%,57.27% 69.20%,50.66% 65.51%,44.58% 56.39%,42.67% 43.44%,46.19% 32.12%,54.29% 28.87%,62.09% 32.92%,66.49% 35.21%,69.66% 36.85%,72.37% 38.27%,75.05% 39.66%,78.11% 41.25%,82.23% 43.39%,89.19% 47.02%)", duration: 0.1, ease: "none"}, 9.15);
+tl.to("#mk-float", {clipPath: "polygon(96.70% 55.87%,96.87% 69.44%,91.15% 79.19%,80.87% 77.84%,74.87% 75.33%,71.29% 73.82%,68.60% 72.70%,66.23% 71.70%,63.83% 70.69%,60.99% 69.51%,57.03% 67.84%,50.55% 64.54%,44.40% 55.87%,42.21% 43.21%,45.47% 31.95%,53.28% 28.43%,60.92% 32.05%,65.37% 34.26%,68.60% 35.87%,71.39% 37.26%,74.16% 38.63%,77.34% 40.22%,81.67% 42.37%,89.07% 46.05%)", duration: 0.1, ease: "none"}, 9.25);
+tl.to("#mk-float", {clipPath: "polygon(94.30% 55.29%,94.72% 68.25%,89.46% 77.77%,79.83% 77.00%,73.97% 74.69%,70.41% 73.29%,67.71% 72.23%,65.32% 71.29%,62.86% 70.33%,59.95% 69.18%,55.84% 67.56%,49.47% 64.04%,43.91% 55.29%,42.58% 43.22%,46.22% 33.07%,54.02% 30.77%,60.84% 33.98%,64.80% 35.84%,67.71% 37.21%,70.24% 38.40%,72.77% 39.60%,75.70% 40.98%,79.72% 42.87%,86.72% 46.16%)", duration: 0.1, ease: "none"}, 9.35);
+tl.to("#mk-float", {clipPath: "polygon(92.47% 56.81%,92.36% 68.76%,87.01% 77.02%,78.12% 75.90%,73.02% 74.03%,69.87% 72.89%,67.47% 72.01%,65.31% 71.22%,63.09% 70.41%,60.42% 69.44%,56.61% 68.05%,50.19% 65.10%,44.36% 56.81%,42.73% 44.94%,46.28% 34.90%,54.14% 32.94%,60.71% 35.85%,64.59% 37.56%,67.47% 38.84%,69.99% 39.95%,72.54% 41.08%,75.52% 42.39%,79.65% 44.22%,86.80% 47.54%)", duration: 0.1, ease: "none"}, 9.45);
+tl.to("#mk-float", {clipPath: "polygon(90.19% 56.03%,90.20% 67.74%,84.99% 75.89%,76.23% 74.74%,71.29% 73.10%,68.18% 72.06%,65.78% 71.26%,63.61% 70.54%,61.35% 69.78%,58.61% 68.87%,54.64% 67.55%,48.68% 64.24%,43.77% 56.03%,43.07% 45.13%,46.77% 36.36%,54.04% 34.99%,59.76% 37.34%,63.20% 38.75%,65.78% 39.81%,68.07% 40.75%,70.40% 41.71%,73.15% 42.84%,77.01% 44.42%,83.99% 47.29%)", duration: 0.1, ease: "none"}, 9.55);
+tl.to("#mk-float", {clipPath: "polygon(89.48% 57.81%,88.46% 68.88%,82.41% 75.42%,74.34% 73.85%,70.17% 72.66%,67.49% 71.90%,65.38% 71.30%,63.44% 70.75%,61.39% 70.17%,58.88% 69.46%,55.14% 68.40%,48.77% 65.78%,43.27% 57.81%,42.02% 46.60%,45.61% 37.36%,53.10% 35.80%,58.97% 37.92%,62.60% 39.23%,65.38% 40.24%,67.87% 41.14%,70.45% 42.07%,73.55% 43.18%,77.98% 44.78%,85.25% 48.27%)", duration: 0.1, ease: "none"}, 9.65);
+tl.to("#mk-float", {clipPath: "polygon(88.44% 56.89%,87.36% 68.23%,80.82% 74.56%,72.80% 73.14%,68.65% 72.16%,65.91% 71.52%,63.73% 71.01%,61.68% 70.53%,59.49% 70.02%,56.75% 69.37%,52.60% 68.40%,46.40% 65.20%,41.55% 56.89%,41.22% 46.09%,45.18% 37.71%,52.44% 36.67%,57.74% 38.32%,61.10% 39.37%,63.73% 40.19%,66.11% 40.93%,68.62% 41.71%,71.67% 42.66%,76.14% 44.05%,83.88% 47.21%)", duration: 0.1, ease: "none"}, 9.75);
+tl.to("#mk-float", {clipPath: "polygon(87.41% 56.09%,86.34% 67.40%,79.84% 73.72%,72.02% 72.64%,67.87% 71.87%,65.07% 71.35%,62.79% 70.92%,60.63% 70.52%,58.28% 70.09%,55.28% 69.53%,50.63% 68.67%,44.51% 64.86%,40.33% 56.09%,40.44% 45.37%,45.07% 37.77%,52.52% 37.70%,57.26% 38.94%,60.34% 39.74%,62.79% 40.38%,65.05% 40.98%,67.46% 41.61%,70.44% 42.39%,74.91% 43.55%,82.87% 46.45%)", duration: 0.1, ease: "none"}, 9.85);
+tl.to("#mk-float", {clipPath: "polygon(87.42% 56.07%,85.58% 66.54%,78.35% 71.15%,71.72% 70.31%,68.21% 69.85%,65.78% 69.54%,63.77% 69.28%,61.83% 69.03%,59.68% 68.75%,56.89% 68.38%,52.42% 67.80%,46.49% 64.36%,42.48% 56.07%,42.59% 45.91%,46.99% 38.73%,53.95% 38.49%,58.39% 39.40%,61.36% 40.01%,63.77% 40.51%,66.03% 40.98%,68.47% 41.48%,71.56% 42.12%,76.32% 43.10%,84.09% 46.32%)", duration: 0.1, ease: "none"}, 9.95);
+tl.to("#mk-float", {clipPath: "polygon(87.33% 55.24%,85.13% 64.99%,77.67% 68.54%,72.01% 68.15%,68.90% 67.94%,66.68% 67.79%,64.81% 67.66%,62.97% 67.53%,60.89% 67.39%,58.13% 67.20%,53.55% 66.88%,48.00% 63.30%,44.54% 55.24%,44.94% 45.71%,49.36% 39.27%,55.93% 39.35%,59.87% 39.92%,62.57% 40.31%,64.81% 40.63%,66.94% 40.94%,69.30% 41.28%,72.35% 41.72%,77.20% 42.42%,84.69% 45.69%)", duration: 0.1, ease: "none"}, 10.05);
+tl.to("#mk-float", {clipPath: "polygon(87.06% 52.95%,85.10% 62.55%,77.75% 66.04%,72.40% 66.04%,69.31% 66.04%,67.05% 66.04%,65.09% 66.04%,63.13% 66.04%,60.87% 66.04%,57.78% 66.04%,52.90% 65.56%,48.54% 60.89%,46.39% 52.95%,47.80% 44.65%,52.46% 39.89%,57.94% 40.13%,61.04% 40.37%,63.23% 40.54%,65.09% 40.68%,66.91% 40.82%,68.95% 40.97%,71.66% 41.18%,76.15% 41.52%,84.04% 43.85%)", duration: 0.1, ease: "none"}, 10.15);
+tl.to("#mk-float", {clipPath: "polygon(88.01% 53.66%,86.12% 62.85%,79.10% 66.19%,73.98% 66.19%,71.02% 66.19%,68.86% 66.19%,66.98% 66.19%,65.11% 66.19%,62.95% 66.19%,59.99% 66.19%,55.32% 65.72%,51.15% 61.26%,49.10% 53.66%,50.45% 45.73%,54.91% 41.18%,60.14% 41.41%,63.11% 41.64%,65.21% 41.79%,66.98% 41.93%,68.72% 42.06%,70.68% 42.21%,73.27% 42.41%,77.56% 42.73%,85.11% 44.96%)", duration: 0.1, ease: "none"}, 10.25);
+tl.to("#mk-float", {clipPath: "polygon(88.94% 54.37%,87.14% 63.14%,80.45% 66.33%,75.56% 66.33%,72.74% 66.33%,70.67% 66.33%,68.88% 66.33%,67.09% 66.33%,65.02% 66.33%,62.20% 66.33%,57.75% 65.89%,53.77% 61.63%,51.81% 54.37%,53.09% 46.80%,57.35% 42.45%,62.35% 42.68%,65.18% 42.89%,67.18% 43.04%,68.88% 43.17%,70.54% 43.30%,72.41% 43.44%,74.88% 43.63%,78.97% 43.94%,86.18% 46.07%)", duration: 0.1, ease: "none"}, 10.35);
+tl.to("#mk-float", {clipPath: "polygon(89.88% 55.09%,88.17% 63.43%,81.79% 66.47%,77.13% 66.47%,74.45% 66.47%,72.48% 66.47%,70.77% 66.47%,69.07% 66.47%,67.10% 66.47%,64.42% 66.47%,60.17% 66.05%,56.39% 61.99%,54.51% 55.09%,55.74% 47.87%,59.79% 43.73%,64.55% 43.95%,67.25% 44.15%,69.16% 44.29%,70.77% 44.42%,72.35% 44.54%,74.13% 44.67%,76.49% 44.85%,80.39% 45.15%,87.25% 47.18%)", duration: 0.1, ease: "none"}, 10.45);
+tl.fromTo("#w-float", {scale: 1.06}, {scale: 1, duration: 0.35, ease: "power2.out", immediateRender: false}, 8.15);
+tl.set("#w-end", {x: -593.0}, 10.55);
+tl.to("#w-end", {x: -593.0, duration: 1.4, ease: "sine.inOut"}, 10.55);
+tl.fromTo("#w-end", {scale: 1.06}, {scale: 1, duration: 0.35, ease: "power2.out", immediateRender: false}, 10.55);
+tl.fromTo("#cap0 .ci", {y: 24, opacity: 0, scale: 0.92}, {y: 0, opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)"}, 5.05);
+tl.fromTo("#cap1 .ci", {y: 24, opacity: 0, scale: 0.92}, {y: 0, opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)"}, 6.65);
+tl.fromTo("#cap2 .ci", {y: 24, opacity: 0, scale: 0.92}, {y: 0, opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)"}, 11.35);
+tl.set("#fx-hook-1 .hfx-hook-typed .hfx-ch", {opacity: 0}, 0.05);
+tl.to("#fx-hook-1 .hfx-hook-typed .hfx-ch", {opacity: 1, duration: 0.01, stagger: 0.045}, 0.07);
+tl.fromTo("#fx-hook-1 .hfx-caret", {opacity: 1}, {opacity: 0, duration: 0.12, repeat: 5, yoyo: true, ease: "steps(1)"}, 0.05);
+tl.set("#fx-hook-1 .hfx-caret", {opacity: 0}, 0.55);
+tl.fromTo("#fx-hook-1 .hfx-hook-rise .hfx-ch", {yPercent: 110}, {yPercent: 0, duration: 0.42, stagger: 0.035, ease: "power4.out"}, 0.25);
+tl.to("#fx-hook-1 .hfx-ch", {yPercent: 120, opacity: 0, duration: 0.3, stagger: 0.015, ease: "power2.in"}, 1.67);
+tl.fromTo("#fx-giant-2 .hfx-giant-slab", {clipPath: "inset(0% 100% 0% 0%)"}, {clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out"}, 2.15);
+tl.fromTo("#fx-giant-2 .hfx-giant-big", {scale: 1.35}, {scale: 1, duration: 0.45, ease: "power3.out"}, 2.15);
+tl.fromTo("#fx-giant-2 .hfx-giant-small .hfx-ch", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.25, stagger: 0.04, ease: "back.out(2)"}, 2.55);
+tl.to("#fx-giant-2 .hfx-giant-slab", {clipPath: "inset(0% 0% 0% 100%)", duration: 0.3, ease: "power2.in"}, 4.6);
+tl.fromTo("#fx-grav-3 .hfx-grav-small", {opacity: 0, y: -20, filter: "blur(10px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power2.out"}, 8.2);
+tl.fromTo("#fx-grav-3 .hfx-grav-big .hfx-ch", {y: -900, rotation: (i) => [-18,-16,-10,-30,15,24,-29,15,-28][i]}, {y: 0, rotation: 0, duration: 0.75, stagger: 0.07, ease: "bounce.out"}, 8.45);
+tl.to("#fx-grav-3", {opacity: 0, y: 40, duration: 0.25, ease: "power2.in"}, 10.25);
+tl.fromTo("#fx-cta-4 .hfx-cm", {y: -80, opacity: 0}, {y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)"}, 10.6);
+tl.set("#fx-cta-4 .hfx-cm-text .hfx-ch, #fx-cta-4 .hfx-cm-user", {display: "none"}, 10.6);
+tl.set("#fx-cta-4 .hfx-cm-ph", {display: "block"}, 10.6);
+tl.set("#fx-cta-4 .hfx-cm-ph", {display: "none"}, 11.0);
+tl.to("#fx-cta-4 .hfx-cm-text .hfx-ch", {display: "inline", duration: 0.001, stagger: 0.12}, 11.0);
+tl.to("#fx-cta-4 .hfx-cm-send", {scale: 1.3, duration: 0.1, yoyo: true, repeat: 1}, 11.46);
+tl.set("#fx-cta-4 .hfx-cm-user", {display: "block"}, 11.61);
+tl.set("#fx-cta-4 .hfx-cm-send, #fx-cta-4 .hfx-bar-caret", {display: "none"}, 11.61);
+tl.set("#fx-cta-4 .hfx-cm-heart", {display: "flex"}, 11.61);
+tl.fromTo("#fx-cta-4 .hfx-cm-heart path", {fill: "rgba(0,0,0,0)"}, {fill: "var(--fx-hot)", duration: 0.15}, 11.91);
+tl.fromTo("#fx-cta-4 .hfx-cm-heart", {scale: 1}, {scale: 1.4, duration: 0.12, yoyo: true, repeat: 1}, 11.91);
+tl.fromTo("#fx-cta-4 .hfx-reply", {y: -30, opacity: 0, scale: 0.9}, {y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)"}, 12.11);
+tl.to("#fx-cta-4 .hfx-cm, #fx-cta-4 .hfx-reply", {y: -60, opacity: 0, duration: 0.25, stagger: 0.05, ease: "power2.in"}, 12.85);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

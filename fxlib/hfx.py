@@ -199,7 +199,7 @@ class FX:
         rows = []
         for i, ln in enumerate(lines):
             cls = "hfx-hook-typed" if i == 0 else "hfx-hook-rise"
-            rows.append(f'<div class="hfx-hook-row {cls}"><span class="hfx-mask">{letters(ln)}</span>'
+            rows.append(f'<div class="hfx-hook-row {cls}"><span class="hfx-mask" data-layout-allow-overflow>{letters(ln)}</span>'
                         + ('<span class="hfx-caret">_</span>' if i == 0 else "") + "</div>")
         self._box(fid, at, dur, "".join(rows), "hfx-hook", f"top:{top}px;--sz:{size}px")
         n0 = len(lines[0])
@@ -219,7 +219,7 @@ class FX:
         fid = self._id("grav")
         size = min(size, int(960 / max(1, len(big) * 0.7)))
         inner = (f'<div class="hfx-grav-small">{esc(small)}</div>'
-                 f'<div class="hfx-grav-big">{letters(big)}</div>')
+                 f'<div class="hfx-grav-big" data-layout-allow-overflow>{letters(big)}</div>')
         self._box(fid, at, dur, inner, "hfx-grav", f"top:{top}px;--sz:{size}px")
         self._t(f'tl.fromTo("#{fid} .hfx-grav-small", {{opacity: 0, y: -20, filter: "blur(10px)"}}, {{opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power2.out"}}, {r3(at)});')
         rots = ",".join(str(round(self.rand.rng(-35, 35))) for _ in big)
@@ -607,7 +607,7 @@ class FX:
     def comment_drop(self, at, keyword="NAK", user="kamu", placeholder="Tambah komen...", dur=2.4, top=420, size=200, sfx=True):
         """giant letters of the keyword fall into the comment box, which then posts it"""
         fid = self._id("cdrop")
-        inner = (f'<div class="hfx-big-word" style="--sz:{size}px">{letters(keyword)}</div>'
+        inner = (f'<div class="hfx-big-word" style="--sz:{size}px" data-layout-allow-overflow>{letters(keyword)}</div>'
                  f'<div class="hfx-cm"><div class="hfx-av"></div><div class="hfx-cm-body"><div class="hfx-cm-ph">{esc(placeholder)}</div>'
                  f'<div class="hfx-cm-user">{esc(user)} · baru</div><div class="hfx-cm-text">{letters(keyword, "hfx-ch2")}</div></div>'
                  f'<div class="hfx-cm-post">Post</div><div class="hfx-cm-heart">{HEART}</div></div>')
@@ -671,7 +671,7 @@ RAIL_ICONS = (
 
 # ---------------------------------------------------------------- styles
 FX_CSS = r"""
-.hfx { position:absolute; left:0; right:0; pointer-events:none; z-index:30; font-family:"Montserrat",sans-serif; }
+.hfx { position:absolute; left:0; right:0; z-index:30; font-family:"Montserrat",sans-serif; }
 .hfx .hfx-ch, .hfx .hfx-ch2 { display:inline-block; }
 .hfx-full { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
 .hfx-mask { display:inline-block; overflow:hidden; vertical-align:bottom; padding:0 4px; }
