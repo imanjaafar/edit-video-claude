@@ -1,4 +1,6 @@
 .hyperframes/
 assets/source.mp4
+assets/masked.mp4
+assets/bg_blur.mp4
 renders/
 *.mp4
